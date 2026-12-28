@@ -1,0 +1,9 @@
+{
+  "html_exists": true,
+  "khmer_text_present": true,
+  "english_text_present": true,
+  "image_file_count": 28,
+  "local_reference_count": 4,
+  "missing_local_references": [],
+  "result": "PASS"
+}

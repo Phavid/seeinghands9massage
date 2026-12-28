@@ -1,0 +1,4 @@
+Seeing Hands 9 Bilingual Website
+Extracted from the official website ZIP archive.
+Original repository files were not modified.
+Automated validation does not replace browser and TalkBack testing.
