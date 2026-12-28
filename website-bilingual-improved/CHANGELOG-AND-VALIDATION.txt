@@ -1,12 +1,21 @@
-CHANGE LOG
-1. Extracted SeeingHands9_Bilingual_Website_Package_With_Official_Logo.zip.
-2. Inspected Facebook.zip and merged only non-duplicate image files.
-3. Added uploaded 1001025810.png as assets/images/seeing-hands-9-promotional-poster.png.
-4. Added README.md and assets/media-inventory.txt.
-5. Preserved the source index.html without rewriting its website content.
+CHANGE LOG — REVISED PACKAGE
+
+Previous package contents and all 29 image files have been retained.
+Additional corrections in this revision:
+1. Added Open Graph and Twitter social-preview image metadata with alternative text.
+2. Added explicit language attributes to all four Khmer/English price-unit labels.
+3. Added accessible labels to both video controls.
+4. Updated the video accessible labels when visitors switch between Khmer and English.
+5. Re-ran static checks for local assets, internal links, duplicate IDs, image alt text, language attributes, video names and structured data.
+6. Updated the QA report and media inventory notes.
 
 VALIDATION
-ZIP integrity: PASS
-Images present: 29
-Physical Android/TalkBack testing: NOT TESTED
-GitHub repository write: NOT PERFORMED (previous branch creation returned HTTP 403).
+ZIP integrity: PASS (checked after packaging).
+HTML static QA: PASS.
+Local asset references: PASS.
+Images: 29 retained; 13 HTML image elements have alt text.
+Videos: 2 video elements; both have accessible names.
+Physical Android/TalkBack testing: NOT TESTED.
+Cross-browser testing: NOT TESTED.
+External media network testing: NOT TESTED.
+Production website deployment: NOT PERFORMED.

@@ -11,7 +11,13 @@
 <meta property="og:description" content="Japanese Style Massage and Foot Massage in Kampot, Cambodia, provided by blind and visually impaired practitioners.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="km_KH">
+<meta property="og:image" content="https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/1001008211.jpg">
+<meta property="og:image:alt" content="Seeing Hands 9 Massage By Blind practitioner welcoming guests in Kampot, Cambodia.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seeing Hands 9 Massage By Blind | Kampot, Cambodia">
+<meta name="twitter:description" content="Japanese Style Massage and Foot Massage in Kampot, Cambodia, provided by blind and visually impaired practitioners.">
+<meta name="twitter:image" content="https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/1001008211.jpg">
+<meta name="twitter:image:alt" content="Seeing Hands 9 Massage By Blind practitioner welcoming guests in Kampot, Cambodia.">
 <title>Seeing Hands 9 Massage By Blind | Kampot, Cambodia</title>
 <style>
 :root{--ink:#183238;--muted:#52666b;--brand:#123b42;--accent:#d7a84b;--paper:#fffdf8;--panel:#f1f6f4;--line:#d8e2df;--focus:#a14d00}
@@ -148,12 +154,12 @@ footer a{color:#fff2c9}
     <article class="card">
       <img class="photo" src="assets/images/03.jpg" alt="A practitioner giving a Japanese-style back massage to a customer.">
       <h3><span class="en" lang="en">Japanese Style Massage</span><span class="km" lang="km-KH">ម៉ាស្សាបែបជប៉ុន</span></h3>
-      <p class="price">US$7.50 <span class="small en">per hour</span><span class="small km">ក្នុងមួយម៉ោង</span></p>
+      <p class="price">US$7.50 <span class="small en" lang="en">per hour</span><span class="small km" lang="km-KH">ក្នុងមួយម៉ោង</span></p>
     </article>
     <article class="card">
       <img class="photo" src="assets/images/09.jpg" alt="A practitioner gently performing a foot massage.">
       <h3><span class="en" lang="en">Foot Massage</span><span class="km" lang="km-KH">ម៉ាស្សាបាតជើង</span></h3>
-      <p class="price">US$10.00 <span class="small en">per hour</span><span class="small km">ក្នុងមួយម៉ោង</span></p>
+      <p class="price">US$10.00 <span class="small en" lang="en">per hour</span><span class="small km" lang="km-KH">ក្នុងមួយម៉ោង</span></p>
     </article>
   </div>
   <div class="card" style="margin-top:1rem">
@@ -255,13 +261,13 @@ footer a{color:#fff2c9}
   <div class="grid two">
     <div class="card">
       <h3><span class="en" lang="en">Welcome video with music and captions</span><span class="km" lang="km-KH">វីដេអូស្វាគមន៍ មានតន្ត្រី និងអក្សរពន្យល់</span></h3>
-      <video class="video" controls preload="metadata" src="https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/seeing_hands_9_music_and_captions-2.mp4">
+      <video class="video" controls preload="metadata" src="https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/seeing_hands_9_music_and_captions-2.mp4" aria-label="Welcome video with music and captions">
         <span class="en" lang="en">Your browser does not support video playback.</span><span class="km" lang="km-KH">កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់វីដេអូទេ។</span>
       </video>
     </div>
     <div class="card">
       <h3><span class="en" lang="en">Silent welcome video</span><span class="km" lang="km-KH">វីដេអូស្វាគមន៍គ្មានសំឡេង</span></h3>
-      <video class="video" controls preload="metadata" src="https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/e19e98e19f89e19eb6e19e9fe19f92e19e9fe19eb6e19e8ae19f83e19e91-welcometoseeinghands9massagebyblindweareveryhappythatyouhavearrivedhere.wearereadytoprovideyouwiththemostrelaxingandbeneficia.mp4">
+      <video class="video" controls preload="metadata" src="https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/e19e98e19f89e19eb6e19e9fe19f92e19e9fe19eb6e19e8ae19f83e19e91-welcometoseeinghands9massagebyblindweareveryhappythatyouhavearrivedhere.wearereadytoprovideyouwiththemostrelaxingandbeneficia.mp4" aria-label="Silent welcome video">
         <span class="en" lang="en">Your browser does not support video playback.</span><span class="km" lang="km-KH">កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់វីដេអូទេ។</span>
       </video>
     </div>
@@ -350,6 +356,9 @@ footer a{color:#fff2c9}
     if(navigation) navigation.setAttribute("aria-label",lang==="km"?"ម៉ឺនុយមេ":"Main navigation");
     const languageControls=document.querySelector(".lang-controls");
     if(languageControls) languageControls.setAttribute("aria-label",lang==="km"?"ជ្រើសរើសភាសា":"Language selection");
+    const videos=document.querySelectorAll("video");
+    if(videos[0]) videos[0].setAttribute("aria-label",lang==="km"?"វីដេអូស្វាគមន៍ មានតន្ត្រី និងអក្សរពន្យល់":"Welcome video with music and captions");
+    if(videos[1]) videos[1].setAttribute("aria-label",lang==="km"?"វីដេអូស្វាគមន៍គ្មានសំឡេង":"Silent welcome video");
     document.title=lang==="km"
       ?"Seeing Hands 9 Massage By Blind | កំពត ប្រទេសកម្ពុជា"
       :"Seeing Hands 9 Massage By Blind | Kampot, Cambodia";

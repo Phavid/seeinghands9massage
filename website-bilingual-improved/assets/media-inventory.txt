@@ -50,3 +50,8 @@ Validation:
 Both source ZIP archives passed ZIP integrity checks.
 The promotional poster was copied as a separate image asset, not substituted for the logo.
 No TalkBack device test has been performed.
+
+REVIEW NOTE
+- seeing-hands-9-logo.png and seeing-hands-9-promotional-poster.png have identical SHA-256 file contents in this supplied ZIP. Both files were retained under their original names. Do not assume they are two different designs.
+- Revised HTML now includes six local references, all verified to exist.
+- External WordPress-hosted media remain remote and require internet access.

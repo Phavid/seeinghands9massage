@@ -1,26 +1,39 @@
-SEEING HANDS 9 WEBSITE — QA REPORT
+SEEING HANDS 9 WEBSITE — QA REPORT (REVISED)
 
-Automated checks:
+Automated checks performed on this package:
 {
-  "html_file_bytes": 50178,
+  "html_file_bytes": 51510,
+  "image_elements": 13,
   "image_files": 29,
-  "local_references": 4,
+  "local_references": 6,
   "missing_local_references": [],
   "duplicate_html_ids": [],
-  "images_without_alt_text": [],
-  "english_language_spans": 116,
-  "khmer_language_spans": 116,
-  "khmer_root_language_set_by_script": true,
+  "images_without_alt_text": 0,
+  "language_elements_missing_lang": [],
+  "videos_without_accessible_name": [],
+  "og_image_present": true,
+  "twitter_image_present": true,
   "structured_data_present": true,
   "result": "PASS"
 }
 
-Manual checks still required:
-- Test language switching and saved preference in Chrome/Firefox/Safari.
-- Test every page section and all links on Android with TalkBack.
-- Confirm external WordPress images/videos load on mobile data and Wi-Fi.
-- Confirm exact address, prices, business hours, social profiles and payment details with the owner.
-- Check layout on narrow phones, tablets and desktop.
-- Check Google Search Console and social preview after deployment.
+Additional review findings and corrections:
+- Added Open Graph image and descriptive alt text for social sharing.
+- Added Twitter title, description, image and image alt text.
+- Added Khmer/English language attributes to all four price-unit labels.
+- Added accessible names to both video players and updates those names when the language changes.
+- Confirmed all 13 HTML images have non-empty alternative text.
+- Confirmed all 29 image files are retained in the package.
+- Confirmed all six local asset references resolve.
+- Confirmed no duplicate HTML IDs or broken internal anchor links.
+- Confirmed JSON-LD structured data is present.
 
-This report is not a claim of 100% compatibility or full accessibility certification.
+Important limitations:
+- Physical Android/TalkBack testing has NOT been performed.
+- Browser testing across Chrome, Firefox and Safari has NOT been performed.
+- External WordPress-hosted images and videos were not downloaded or network-tested in this review.
+- Business facts (address, phone, prices, hours, payment methods and social links) still require owner confirmation.
+- Search indexing and social preview appearance can only be confirmed after deployment.
+- No canonical URL was added because the final publishing domain has not been confirmed.
+
+Automated static checks passed; this is not an accessibility certification.
