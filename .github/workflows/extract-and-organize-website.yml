@@ -1,0 +1,188 @@
+name: Extract and Organize Seeing Hands 9 Website
+
+on:
+  workflow_dispatch:
+    inputs:
+      output_branch:
+        description: New branch for extracted website
+        required: true
+        default: website/bilingual-extracted
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  extract-website:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check ZIP and extract website
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP_FILE="SeeingHands9_Bilingual_Website_Package_With_Official_Logo.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: Website ZIP file was not found."
+            exit 1
+          fi
+
+          if [ -e "website-bilingual" ]; then
+            echo "ERROR: website-bilingual already exists. Refusing to overwrite."
+            exit 1
+          fi
+
+          python3 - <<'PY'
+          import pathlib
+          import zipfile
+
+          archive = pathlib.Path(
+              "SeeingHands9_Bilingual_Website_Package_With_Official_Logo.zip"
+          )
+          destination = pathlib.Path("website-bilingual")
+
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP integrity error: {bad}")
+
+              for item in z.infolist():
+                  path = pathlib.PurePosixPath(item.filename)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise SystemExit(f"Unsafe ZIP path: {item.filename}")
+
+              z.extractall(destination)
+
+          if not (destination / "index.html").is_file():
+              raise SystemExit("ERROR: index.html was not found.")
+
+          if not (destination / "assets").is_dir():
+              raise SystemExit("ERROR: assets folder was not found.")
+
+          print("Website extraction completed successfully.")
+          PY
+
+      - name: Validate website files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import json
+
+          root = Path("website-bilingual")
+          html = (root / "index.html").read_text(encoding="utf-8")
+
+          class LocalReferences(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.references = []
+
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  for key in ("src", "href"):
+                      value = values.get(key, "").strip()
+                      if value and not value.startswith(
+                          ("#", "http://", "https://", "mailto:",
+                           "tel:", "data:", "javascript:")
+                      ):
+                          self.references.append(
+                              value.split("#")[0].split("?")[0]
+                          )
+
+          parser = LocalReferences()
+          parser.feed(html)
+
+          missing = []
+          for reference in sorted(set(parser.references)):
+              if not reference:
+                  continue
+
+              target = (root / reference).resolve()
+              if root.resolve() not in target.parents:
+                  missing.append(reference)
+              elif not target.exists():
+                  missing.append(reference)
+
+          images = root / "assets" / "images"
+          image_count = (
+              sum(1 for p in images.iterdir() if p.is_file())
+              if images.is_dir() else 0
+          )
+
+          report = {
+              "html_exists": True,
+              "khmer_text_present": any(
+                  "\u1780" <= char <= "\u17ff" for char in html
+              ),
+              "english_text_present": any(
+                  "A" <= char <= "Z" for char in html
+              ),
+              "image_file_count": image_count,
+              "local_reference_count": len(set(parser.references)),
+              "missing_local_references": missing,
+              "result": "PASS" if not missing else "FAIL"
+          }
+
+          (root / "extraction-validation-report.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+
+          if missing:
+              raise SystemExit("Website validation failed.")
+          PY
+
+      - name: Create extraction notes
+        run: |
+          cat > website-bilingual/EXTRACTION-NOTES.txt <<'EOF'
+          Seeing Hands 9 Bilingual Website
+          Extracted from the official website ZIP archive.
+          Original repository files were not modified.
+          Automated validation does not replace browser and TalkBack testing.
+          EOF
+
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: seeinghands9-bilingual-website
+          path: website-bilingual/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Create and push separate branch
+        env:
+          OUTPUT_BRANCH: ${{ inputs.output_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$OUTPUT_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]] || [[ "$OUTPUT_BRANCH" == *..* ]]; then
+            echo "ERROR: Invalid branch name."
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --heads origin "$OUTPUT_BRANCH" >/dev/null 2>&1; then
+            echo "ERROR: Output branch already exists."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$OUTPUT_BRANCH"
+          git add website-bilingual/
+          git commit -m "Extract and organize bilingual website"
+          git push origin "$OUTPUT_BRANCH"
+
