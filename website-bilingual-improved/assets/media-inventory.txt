@@ -1,0 +1,52 @@
+SEEING HANDS 9 WEBSITE — MEDIA INVENTORY
+Image files in assets/images: 29
+01.jpg	303339 bytes
+02.jpg	226701 bytes
+03.jpg	266785 bytes
+04.jpg	296657 bytes
+05.jpg	259860 bytes
+06.jpg	311228 bytes
+07.jpg	298418 bytes
+08.jpg	293126 bytes
+09.jpg	294681 bytes
+10.jpg	300100 bytes
+11.jpg	312058 bytes
+12.jpg	316366 bytes
+13.jpg	328420 bytes
+14.jpg	340187 bytes
+15.jpg	319596 bytes
+16.jpg	405950 bytes
+17.jpg	427144 bytes
+18.jpg	260533 bytes
+FB_IMG_1794312057455.jpg	124312 bytes
+FB_IMG_1794312099029.jpg	52910 bytes
+FB_IMG_1794312116907.jpg	69546 bytes
+FB_IMG_1794312133602.jpg	53378 bytes
+FB_IMG_1794312158915.jpg	76978 bytes
+FB_IMG_1794312178883.jpg	64843 bytes
+FB_IMG_1794312195266.jpg	60452 bytes
+FB_IMG_1794312210502.jpg	64247 bytes
+FB_IMG_1794312225969.jpg	131016 bytes
+seeing-hands-9-logo.png	662129 bytes
+seeing-hands-9-promotional-poster.png	662129 bytes
+
+Local HTML references checked: 4
+OK	assets/images/03.jpg
+OK	assets/images/09.jpg
+OK	assets/images/11.jpg
+OK	assets/images/seeing-hands-9-logo.png
+
+Local video files found: 0
+
+External media URLs still referenced by HTML:
+https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/1001008211.jpg
+https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/1001011421.jpg
+https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/1001011422.jpg
+https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/e19e98e19f89e19eb6e19e9fe19f92e19e9fe19eb6e19e8ae19f83e19e91-welcometoseeinghands9massagebyblindweareveryhappythatyouhavearrivedhere.wearereadytoprovideyouwiththemostrelaxingandbeneficia.mp4
+https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/img_20250708_220048.jpg
+https://seeinghands9massagebyblind.wordpress.com/wp-content/uploads/2026/11/seeing_hands_9_music_and_captions-2.mp4
+
+Validation:
+Both source ZIP archives passed ZIP integrity checks.
+The promotional poster was copied as a separate image asset, not substituted for the logo.
+No TalkBack device test has been performed.

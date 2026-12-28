@@ -1,0 +1,12 @@
+CHANGE LOG
+1. Extracted SeeingHands9_Bilingual_Website_Package_With_Official_Logo.zip.
+2. Inspected Facebook.zip and merged only non-duplicate image files.
+3. Added uploaded 1001025810.png as assets/images/seeing-hands-9-promotional-poster.png.
+4. Added README.md and assets/media-inventory.txt.
+5. Preserved the source index.html without rewriting its website content.
+
+VALIDATION
+ZIP integrity: PASS
+Images present: 29
+Physical Android/TalkBack testing: NOT TESTED
+GitHub repository write: NOT PERFORMED (previous branch creation returned HTTP 403).

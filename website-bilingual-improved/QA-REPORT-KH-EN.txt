@@ -1,0 +1,26 @@
+SEEING HANDS 9 WEBSITE — QA REPORT
+
+Automated checks:
+{
+  "html_file_bytes": 50178,
+  "image_files": 29,
+  "local_references": 4,
+  "missing_local_references": [],
+  "duplicate_html_ids": [],
+  "images_without_alt_text": [],
+  "english_language_spans": 116,
+  "khmer_language_spans": 116,
+  "khmer_root_language_set_by_script": true,
+  "structured_data_present": true,
+  "result": "PASS"
+}
+
+Manual checks still required:
+- Test language switching and saved preference in Chrome/Firefox/Safari.
+- Test every page section and all links on Android with TalkBack.
+- Confirm external WordPress images/videos load on mobile data and Wi-Fi.
+- Confirm exact address, prices, business hours, social profiles and payment details with the owner.
+- Check layout on narrow phones, tablets and desktop.
+- Check Google Search Console and social preview after deployment.
+
+This report is not a claim of 100% compatibility or full accessibility certification.
