@@ -1,0 +1,127 @@
+name: Install Revised Seeing Hands 9 Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check and extract revised ZIP
+        run: |
+          set -e
+
+          ZIP_FILE="SeeingHands9_Bilingual_Website_Improved_KH_EN_REVISED.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "::error::Revised website ZIP was not found."
+            exit 1
+          fi
+
+          echo "Checking ZIP integrity..."
+          unzip -t "$ZIP_FILE"
+
+          mkdir -p /tmp/seeinghands9-revised
+
+          echo "Extracting revised website..."
+          unzip -o "$ZIP_FILE" -d /tmp/seeinghands9-revised
+
+          SOURCE_DIR="/tmp/seeinghands9-revised/SeeingHands9_Website"
+
+          if [ ! -f "$SOURCE_DIR/index.html" ]; then
+            echo "::error::Website index.html was not found."
+            exit 1
+          fi
+
+          if [ ! -d "$SOURCE_DIR/assets/images" ]; then
+            echo "::error::Website images folder was not found."
+            exit 1
+          fi
+
+          IMAGE_COUNT=$(find "$SOURCE_DIR/assets/images" -type f | wc -l)
+
+          echo "Images found: $IMAGE_COUNT"
+
+          if [ "$IMAGE_COUNT" -eq 0 ]; then
+            echo "::error::No website images found."
+            exit 1
+          fi
+
+          echo "Revised ZIP validation passed."
+
+      - name: Prepare improved website branch
+        run: |
+          set -e
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin
+
+          if git ls-remote --exit-code --heads origin website/bilingual-improved >/dev/null 2>&1; then
+            git checkout -B website/bilingual-improved origin/website/bilingual-improved
+          else
+            git checkout -b website/bilingual-improved origin/main
+          fi
+
+      - name: Install revised website files
+        run: |
+          set -e
+
+          SOURCE_DIR="/tmp/seeinghands9-revised/SeeingHands9_Website"
+
+          rm -rf website-bilingual-improved
+          mkdir -p website-bilingual-improved
+
+          cp -a "$SOURCE_DIR/." website-bilingual-improved/
+
+          test -s website-bilingual-improved/index.html
+          test -d website-bilingual-improved/assets/images
+
+          echo "Revised website files installed."
+
+      - name: Validate installed website
+        run: |
+          set -e
+
+          test -s website-bilingual-improved/index.html
+
+          IMAGE_COUNT=$(find website-bilingual-improved/assets/images -type f | wc -l)
+
+          if [ "$IMAGE_COUNT" -eq 0 ]; then
+            echo "::error::Installed website has no images."
+            exit 1
+          fi
+
+          echo "Installed image count: $IMAGE_COUNT"
+          echo "Installed website validation passed."
+
+      - name: Commit and push revised website
+        run: |
+          set -e
+
+          git add website-bilingual-improved
+
+          if git diff --cached --quiet; then
+            echo "No website changes to commit."
+          else
+            git commit -m "Install revised bilingual website"
+            git push origin website/bilingual-improved
+          fi
+
+      - name: Show result
+        run: |
+          echo "Revised website installation completed."
+          echo "Source ZIP: SeeingHands9_Bilingual_Website_Improved_KH_EN_REVISED.zip"
+          echo "Branch: website/bilingual-improved"
+          echo "Folder: website-bilingual-improved/"
