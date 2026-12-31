@@ -1,0 +1,101 @@
+name: Audit website archives and image assets
+
+on:
+  push:
+    branches:
+      - website/redesign-2027
+    paths:
+      - ".github/workflows/audit-website-assets.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: website/redesign-2027
+
+      - name: Inspect historical ZIP archives
+        run: |
+          set -euo pipefail
+          mkdir -p audit-output
+          python - <<'PY'
+          import zipfile, hashlib, json, os
+          from pathlib import Path
+          names = [
+            "SeeingHands9_Bilingual_Website_Improved_KH_EN.zip",
+            "SeeingHands9_Bilingual_Website_Improved_KH_EN_REVISED.zip",
+            "SeeingHands9_Bilingual_Website_Package_With_Official_Logo.zip",
+          ]
+          report = []
+          for name in names:
+              p = Path(name)
+              digest = hashlib.sha256(p.read_bytes()).hexdigest()
+              with zipfile.ZipFile(p) as z:
+                  bad = z.testzip()
+                  entries = z.infolist()
+                  files = [x.filename for x in entries if not x.is_dir()]
+                  images = [x for x in files if x.lower().endswith((".jpg",".jpeg",".png",".webp"))]
+                  htmls = [x for x in files if x.lower().endswith((".html",".htm"))]
+                  report.append({
+                    "archive": name, "bytes": p.stat().st_size, "sha256": digest,
+                    "zip_integrity": "PASS" if bad is None else "FAIL: "+bad,
+                    "file_count": len(files), "image_count": len(images),
+                    "html_files": htmls, "image_files": images, "all_files": files
+                  })
+          Path("audit-output/archive-inventory.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+          with open("audit-output/archive-inventory.md","w") as f:
+              f.write("# Historical ZIP archive comparison\n\n")
+              for r in report:
+                  f.write(f"## {r['archive']}\n\n")
+                  f.write(f"- Size: {r['bytes']:,} bytes\n- SHA-256: `{r['sha256']}`\n- ZIP integrity: **{r['zip_integrity']}**\n- Files: {r['file_count']}\n- Images: {r['image_count']}\n\n")
+                  f.write("### HTML files\n")
+                  f.write("\n".join("- `"+x+"`" for x in r["html_files"]) or "- None")
+                  f.write("\n\n### Image files\n")
+                  f.write("\n".join("- `"+x+"`" for x in r["image_files"]) or "- None")
+                  f.write("\n\n")
+          PY
+
+      - name: Create contact sheet of repository photos
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageDraw
+          files = sorted(Path("images").glob("*"))
+          files = [p for p in files if p.suffix.lower() in (".jpg",".jpeg",".png",".webp")]
+          thumbs=[]
+          for p in files:
+              try:
+                  im=Image.open(p).convert("RGB")
+                  original=im.size
+                  im.thumbnail((320,220))
+                  tile=Image.new("RGB",(360,270),"white")
+                  tile.paste(im,((360-im.width)//2,8))
+                  d=ImageDraw.Draw(tile)
+                  d.text((10,235),p.name,fill="black")
+                  d.text((10,252),f"{original[0]} x {original[1]}",fill="black")
+                  thumbs.append(tile)
+              except Exception as e:
+                  print(f"SKIP {p}: {e}")
+          if thumbs:
+              cols=3
+              rows=(len(thumbs)+cols-1)//cols
+              sheet=Image.new("RGB",(cols*360,rows*270),(235,235,235))
+              for i,t in enumerate(thumbs):
+                  sheet.paste(t,((i%cols)*360,(i//cols)*270))
+              sheet.save("audit-output/repository-photo-contact-sheet.jpg",quality=88)
+          with open("audit-output/repository-photo-inventory.txt","w") as f:
+              f.write("\n".join(str(p) for p in files))
+          print(f"Created contact sheet from {len(thumbs)} images")
+          PY
+
+      - name: Upload audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: seeinghands9-website-audit
+          path: audit-output/
+          retention-days: 14
