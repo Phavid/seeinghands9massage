@@ -1,0 +1,58 @@
+# Website Redesign — QA and Release Checklist
+
+This checklist applies to `website-redesign/index.html` on branch `website/redesign-2027`.
+
+## Content
+
+- [x] Business name is Seeing Hands 9 Massage By Blind.
+- [x] Location is identified as Kampot, Cambodia.
+- [x] Japanese Style Massage is listed at USD $7.50 per hour.
+- [x] Foot Massage is listed at USD $10.00 per hour.
+- [x] Daily opening hours are shown as 6:00 AM–11:00 PM.
+- [x] Phone, WhatsApp, Telegram and Google Maps links are present.
+- [x] Unconfirmed head, oil, Khmer and Thai massage services are not advertised.
+- [ ] Owner confirms the English and Khmer wording.
+- [ ] Owner confirms the address, opening hours, prices and every external business/social link.
+
+## Accessibility
+
+- [x] Semantic header, navigation, main and footer landmarks.
+- [x] Skip-to-content link.
+- [x] Keyboard-visible focus indicator.
+- [x] Language toggle is a native button with an accessible name and pressed state.
+- [x] Language changes update the document language.
+- [x] Language change is announced through a polite live region for screen-reader users.
+- [x] Reduced-motion preference is respected.
+- [ ] Test every navigation and contact link with keyboard only.
+- [ ] Test English and Khmer language changes with TalkBack on Android.
+- [ ] Check Khmer speech pronunciation with the device's selected Khmer TTS voice.
+- [ ] Check text zoom / large font and landscape orientation.
+
+## Media
+
+- [x] Existing official logo is reused without editing the original asset.
+- [ ] Compare the three historical ZIP archives internally.
+- [ ] Inspect each of the 12 repository JPG photos before choosing gallery order and writing meaningful alt text.
+- [ ] Confirm the logo and all gallery images render on the preview page.
+
+## Technical and SEO
+
+- [x] Page title and meta description.
+- [x] Canonical URL points to the current GitHub Pages site.
+- [x] Open Graph title and description.
+- [x] Schema.org MassageTherapist structured data.
+- [x] Internal navigation targets exist and IDs are unique in the current static check.
+- [ ] Validate HTML with an HTML validator.
+- [ ] Validate structured data with Google's Rich Results Test / Schema Markup Validator.
+- [ ] Check external links and mobile rendering.
+- [ ] Confirm GitHub Pages preview configuration.
+
+## Release approval
+
+- [ ] Owner approves the completed preview.
+- [ ] Confirm a fresh backup exists before release.
+- [ ] Review any publishing workflow's exact file operations.
+- [ ] Deploy only after explicit approval.
+- [ ] Verify the live website after deployment.
+
+**Release rule:** Do not merge to `main`, replace the active homepage, or run a publishing workflow until the owner has approved the preview.
