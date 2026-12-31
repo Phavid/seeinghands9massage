@@ -11,7 +11,10 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Daily opening hours are shown as 6:00 AM–11:00 PM.
 - [x] Phone, WhatsApp, Telegram and Google Maps links are present.
 - [x] Unconfirmed head, oil, Khmer and Thai massage services are not advertised.
-- [ ] Owner confirms the English and Khmer wording.
+- [x] Added bilingual Japanese massage explanation covering Shiatsu and Anma traditions.
+- [x] Added cautious, evidence-informed wellbeing information with research limitations stated.
+- [x] Added client safety screening guidance and links to primary research / health information.
+- [ ] Owner confirms the English and Khmer wording, including the Japanese massage description and benefit claims.
 - [ ] Owner confirms the address, opening hours, prices and every external business/social link.
 
 ## Accessibility
@@ -25,8 +28,16 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Reduced-motion preference is respected.
 - [ ] Test every navigation and contact link with keyboard only.
 - [ ] Test English and Khmer language changes with TalkBack on Android.
+- [ ] Listen to the new Japanese massage section in both languages using TalkBack.
 - [ ] Check Khmer speech pronunciation with the device's selected Khmer TTS voice.
 - [ ] Check text zoom / large font and landscape orientation.
+
+## Content research
+
+- [x] Australian Government 2024 Shiatsu evidence review consulted.
+- [x] Peer-reviewed Anma pilot study (PubMed) consulted.
+- [x] Cancer Research UK Shiatsu overview and safety guidance consulted.
+- [ ] Owner confirms that the Shiatsu / Anma descriptions accurately reflect the shop's actual session techniques.
 
 ## Media
 
