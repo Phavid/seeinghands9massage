@@ -12,7 +12,8 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 4. Accessible WhatsApp and Telegram contact/booking actions.
 5. Google Maps directions and verified business location.
 6. Photo gallery using existing repository assets.
-7. Search metadata and LocalBusiness structured data.
-8. Responsive layout, keyboard support, and TalkBack testing.
+7. Evidence-informed Japanese massage information (Shiatsu and Anma), benefits, safety notes and research links.
+8. Search metadata and LocalBusiness structured data.
+9. Responsive layout, keyboard support, and TalkBack testing.
 
 The live site is not changed by work on this branch.
