@@ -118,3 +118,5 @@ jobs:
           name: seeinghands9-gallery-photo-previews
           path: photo-preview/
           retention-days: 14
+
+# Workflow is intentionally isolated: it produces review artifacts only and never edits website files.
