@@ -341,7 +341,7 @@ jobs:
               scripts = []
               for match in re.finditer(r"<script([^>]*)>(.*?)</script>", html, flags=re.S | re.I):
                   attributes, source = match.groups()
-                  if re.search(r'type=["\\']application/ld\\+json["\\']', attributes, flags=re.I):
+                  if "application/ld+json" in attributes.lower():
                       continue
                   if source.strip():
                       scripts.append(source)
