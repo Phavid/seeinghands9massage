@@ -28,6 +28,7 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 20. Dedicated bilingual service detail pages explain Japanese Style Massage (Shiatsu / Anma) and Foot Massage, show confirmed prices, include booking links and service-specific structured data.
 21. The two service detail pages are linked from the homepage service cards and navigation, included in the XML sitemap, and precached by the updated PWA service worker (v3).
 22. The homepage booking request form displays a bilingual live price summary based on the selected service and session duration, and includes the total price in the WhatsApp request. This is an estimate based on published hourly rates; availability is confirmed by the shop through WhatsApp.
+23. GitHub Actions includes a static check for relative internal links across the homepage and both service pages, plus the four published one-hour / two-hour booking totals.
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
