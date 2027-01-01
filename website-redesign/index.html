@@ -73,6 +73,15 @@
     .footer a{color:#ffdda2}
     .footer p{margin:.3rem}
 
+
+    .photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+    .gallery-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:#fff;box-shadow:0 8px 24px rgba(45,35,25,.08)}
+    .gallery-card img{display:block;width:100%;height:230px;object-fit:cover;background:#eee}
+    .gallery-card figcaption{padding:.8rem .95rem;color:var(--brown);font-weight:700}
+    .gallery-feature{grid-column:span 2}
+    .gallery-feature img{height:300px}
+    @media(max-width:760px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.gallery-card img{height:175px}.gallery-feature img{height:220px}}
+    @media(max-width:480px){.photo-gallery{grid-template-columns:1fr}.gallery-feature{grid-column:auto}.gallery-card img,.gallery-feature img{height:auto;aspect-ratio:4/3}}
     .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:stretch;margin-top:1rem}
     .story-panel{background:#f8f2e9;border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
     .faq-list{display:grid;gap:.75rem;margin-top:1rem}
@@ -193,7 +202,42 @@
       <span class="eyebrow" data-en="Inside Seeing Hands 9" data-km="ទិដ្ឋភាពខាងក្នុង Seeing Hands 9">Inside Seeing Hands 9</span>
       <h2 data-en="Our shop and massage sessions" data-km="ហាងរបស់យើង និងទិដ្ឋភាពពេលម៉ាស្សា">Our shop and massage sessions</h2>
       <p class="section-intro" data-en="We are preparing a photo gallery using the original shop and practitioner photographs. Original files will be preserved separately; only carefully enhanced copies will be displayed here." data-km="យើងកំពុងរៀបចំវិចិត្រសាលរូបភាព ដោយប្រើរូបថតដើមរបស់ហាង និងអ្នកម៉ាស្សា។ ឯកសាររូបដើមនឹងត្រូវរក្សាទុកដាច់ដោយឡែក ហើយបង្ហាញតែច្បាប់ចម្លងដែលបានកែលម្អយ៉ាងប្រុងប្រយ័ត្នប៉ុណ្ណោះ។">We are preparing a photo gallery using the original shop and practitioner photographs. Original files will be preserved separately; only carefully enhanced copies will be displayed here.</p>
-      <p class="note" data-en="The gallery will be added after each original image has been checked and its enhanced version compared with the source, so no AI-generated replacement is mistaken for a real shop photograph." data-km="វិចិត្រសាលនឹងត្រូវបន្ថែម បន្ទាប់ពីពិនិត្យរូបដើមនីមួយៗ និងប្រៀបធៀបជាមួយរូបដែលបានកែលម្អ ដើម្បីកុំឱ្យរូប AI បង្កើតថ្មីត្រូវបានយល់ច្រឡំថាជារូបថតពិតរបស់ហាង។">The gallery will be added after each original image has been checked and its enhanced version compared with the source, so no AI-generated replacement is mistaken for a real shop photograph.</p>
+
+      <div class="photo-gallery" aria-label="Seeing Hands 9 shop and massage photographs">
+        <figure class="gallery-card gallery-feature">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_143505.jpg" alt="A massage practitioner in blue uniform beside a guest lying on a massage bed in the shop." loading="lazy" decoding="async" width="3264" height="2448">
+          <figcaption data-en="A welcoming massage room" data-km="បន្ទប់ម៉ាស្សាដែលរៀបចំសម្រាប់ទទួលភ្ញៀវ">A welcoming massage room</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_143539.jpg" alt="A practitioner in blue uniform standing beside a guest resting face down on a massage bed." loading="lazy" decoding="async" width="4080" height="3060">
+          <figcaption data-en="Care during a massage session" data-km="ការយកចិត្តទុកដាក់ក្នុងពេលម៉ាស្សា">Care during a massage session</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_143610.jpg" alt="A closer view of the practitioner and guest in the massage room." loading="lazy" decoding="async" width="4080" height="3060">
+          <figcaption data-en="Our massage practitioners" data-km="អ្នកម៉ាស្សារបស់យើង">Our massage practitioners</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_143638.jpg" alt="A view across the massage room showing massage beds and a guest receiving a session." loading="lazy" decoding="async" width="3264" height="2448">
+          <figcaption data-en="Inside the massage room" data-km="ទិដ្ឋភាពខាងក្នុងបន្ទប់ម៉ាស្សា">Inside the massage room</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_143743.jpg" alt="A wide view of the shop interior with massage beds, chairs and a practitioner beside a guest." loading="lazy" decoding="async" width="3264" height="2448">
+          <figcaption data-en="A spacious view of the shop" data-km="ទិដ្ឋភាពទូលាយក្នុងហាង">A spacious view of the shop</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_143755.jpg" alt="The shop interior showing chairs for guests, massage beds and a wall-mounted television." loading="lazy" decoding="async" width="3264" height="2448">
+          <figcaption data-en="Guest seating and shop facilities" data-km="កន្លែងអង្គុយរង់ចាំ និងបរិក្ខារក្នុងហាង">Guest seating and shop facilities</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_155101.jpg" alt="A practitioner in blue uniform beside a guest receiving a massage on a blue-covered bed." loading="lazy" decoding="async" width="4080" height="3060">
+          <figcaption data-en="A closer look at our service" data-km="ទិដ្ឋភាពជិតនៃសេវាកម្មរបស់យើង">A closer look at our service</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="https://raw.githubusercontent.com/Phavid/seeinghands9massage/main/images/IMG_20250709_155428.jpg" alt="A wide interior view of the massage shop with several massage beds and a practitioner assisting a guest." loading="lazy" decoding="async" width="3264" height="2448">
+          <figcaption data-en="Our massage space" data-km="ទីធ្លាម៉ាស្សារបស់យើង">Our massage space</figcaption>
+        </figure>
+      </div>
+
     </section>
 
     <section class="section" id="japanese-massage" aria-labelledby="japanese-massage-title">
