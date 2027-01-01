@@ -1,0 +1,28 @@
+{
+  "id": "/seeinghands9massage/",
+  "name": "Seeing Hands 9 Massage By Blind",
+  "short_name": "Seeing Hands 9",
+  "description": "Japanese Style Massage and Foot Massage in Kampot, Cambodia.",
+  "lang": "en",
+  "start_url": "/seeinghands9massage/",
+  "scope": "/seeinghands9massage/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#fbf7f0",
+  "theme_color": "#3b2924",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
