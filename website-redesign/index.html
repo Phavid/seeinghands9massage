@@ -649,9 +649,9 @@
         const img=galleryPhotos[galleryPhotoIndex];
         galleryViewerImage.src=img.currentSrc||img.src;
         galleryViewerImage.alt=img.alt;
+        const khmer=document.documentElement.lang==="km";
         galleryViewerCaption.textContent=img.closest("figure").querySelector("figcaption").textContent+(khmer?" ("+(galleryPhotoIndex+1)+" ក្នុងចំណោម "+galleryPhotos.length+")":" ("+(galleryPhotoIndex+1)+" of "+galleryPhotos.length+")");
         galleryReturnFocus=img;
-        const khmer=document.documentElement.lang==="km";
         galleryPrevious.setAttribute("aria-label",khmer?"រូបមុន":"Previous photo");
         galleryNext.setAttribute("aria-label",khmer?"រូបបន្ទាប់":"Next photo");
       }
