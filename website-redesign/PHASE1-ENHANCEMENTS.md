@@ -57,3 +57,11 @@ Branch: `website/redesign-2027`
 ## Preservation and release status
 - All changes are confined to `website/redesign-2027`.
 - Do not merge to `main`, deploy or publish without the owner's explicit approval.
+
+
+## Search visibility and business data improvements — January 2027
+
+- Added `sitemap.xml` for the GitHub Pages homepage and `robots.txt` with an explicit sitemap reference.
+- Expanded the existing Schema.org `MassageTherapist` JSON-LD with the service area, supported languages, accepted currency, known official social profiles and separate service offers with the confirmed USD hourly prices.
+- Extended the source-validation workflow to parse JSON-LD and sitemap XML, verify the two service names/prices, and check the robots sitemap reference.
+- These changes improve machine-readable business context and search discovery, but do not guarantee indexing, rankings or rich search results. Search Console submission and live URL validation remain separate tasks.
