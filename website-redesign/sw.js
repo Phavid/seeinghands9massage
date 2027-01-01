@@ -1,4 +1,4 @@
-const CACHE_NAME = "seeinghands9-pwa-v3";
+const CACHE_NAME = "seeinghands9-pwa-v4";
 const APP_SHELL = [
   "/seeinghands9massage/",
   "/seeinghands9massage/index.html",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", event => {
       fetch(request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put("/seeinghands9massage/index.html", copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
       }).catch(async () => {
