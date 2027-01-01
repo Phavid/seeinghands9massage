@@ -72,6 +72,9 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Open Graph title and description.
 - [x] Schema.org MassageTherapist structured data.
 - [x] Internal navigation targets exist and IDs are unique in the current static check.
+- [x] Post-WebP static source check: eight gallery images point to existing repository files and all eight are included in the service-worker precache.
+- [x] Post-WebP static source check: no duplicate IDs, no missing internal anchor targets, no images missing alt text, and manifest JSON parses successfully.
+- [x] Added a GitHub Actions source-validation workflow for future pushes to the development branch; its first execution has not yet been observed.
 - [ ] Validate HTML with an HTML validator.
 - [ ] Validate structured data with Google's Rich Results Test / Schema Markup Validator.
 - [ ] Check external links and mobile rendering.
