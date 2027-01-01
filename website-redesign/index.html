@@ -110,6 +110,17 @@
     .booking-status{margin-top:.75rem;font-weight:650}
     @media(max-width:600px){.booking-fields{grid-template-columns:1fr}}
     @media(max-width:760px){.story-grid,.booking-options{grid-template-columns:1fr}}
+    html.large-text body{font-size:19px}
+    html.large-text .note,html.large-text .section-intro{font-size:1.08em}
+    html.high-contrast{color-scheme:dark;--ink:#fff;--brown:#000;--brown2:#111;--cream:#000;--paper:#000;--muted:#f0f0f0;--line:#fff;--gold:#ffeb00;--gold2:#ffeb00;--green:#00ff80;--blue:#80dfff}
+    html.high-contrast body,html.high-contrast .section,html.high-contrast .quick-card,html.high-contrast .service,html.high-contrast .booking-option,html.high-contrast .contact-card,html.high-contrast .booking-form,html.high-contrast .story-panel,html.high-contrast .faq-list details{background:#000!important;color:#fff!important;border-color:#fff!important}
+    html.high-contrast h1,html.high-contrast h2,html.high-contrast h3,html.high-contrast strong,html.high-contrast label,html.high-contrast a{color:#ffeb00!important}
+    html.high-contrast p,html.high-contrast span,html.high-contrast summary,html.high-contrast .note,html.high-contrast .section-intro{color:#fff}
+    html.high-contrast input,html.high-contrast select,html.high-contrast textarea{background:#000!important;color:#fff!important;border:2px solid #fff!important}
+    html.high-contrast .button,html.high-contrast .language{background:#000!important;color:#ffeb00!important;border:2px solid #ffeb00!important}
+    .accessibility-tools{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+    .accessibility-tools button{min-height:42px;padding:.4rem .7rem;border:1px solid #e5c58c;border-radius:.6rem;background:#fff;color:#241b17;font:inherit;font-weight:750;cursor:pointer}
+    .accessibility-tools button:focus-visible{outline:3px solid #80caff;outline-offset:3px}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:760px){.hero{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.nav-inner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.nav-inner a{white-space:nowrap}.service-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -196,6 +207,11 @@
     <span data-en="Kampot, Cambodia · Open daily 6:00 AM–11:00 PM" data-km="កំពត ប្រទេសកម្ពុជា · បើករាល់ថ្ងៃ ម៉ោង ៦ ព្រឹក ដល់ ១១ យប់">Kampot, Cambodia · Open daily 6:00 AM–11:00 PM</span>
     <button class="language" id="languageToggle" type="button" aria-label="Switch website language to Khmer" aria-pressed="false">ខ្មែរ</button>
     <button class="language" id="installAppButton" type="button" aria-controls="installHelp" data-en="Install website" data-km="ដំឡើងគេហទំព័រ">Install website</button>
+    <div class="accessibility-tools" role="group" aria-label="Accessibility display settings">
+      <button id="textSmaller" type="button" aria-label="Decrease text size" data-en="A− Smaller text" data-km="A− អក្សរតូច">A− Smaller text</button>
+      <button id="textLarger" type="button" aria-label="Increase text size" data-en="A+ Larger text" data-km="A+ អក្សរធំ">A+ Larger text</button>
+      <button id="contrastToggle" type="button" aria-pressed="false" aria-label="Enable high contrast" data-en="High contrast" data-km="ពណ៌កម្រិតច្បាស់">High contrast</button>
+    </div>
     <span id="languageStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
   <details class="install-help" id="installHelp">
@@ -522,6 +538,34 @@
           : "Hello Seeing Hands 9, I would like to request a booking:\nService: "+service+"\nDate: "+date+"\nPreferred start time: "+time+"\nDuration: "+duration+(note?"\nAdditional note: "+note:"")+"\nPlease confirm availability.";
         document.getElementById("bookingStatus").textContent=khmer?"កំពុងបើក WhatsApp ដើម្បីផ្ញើសារស្នើសុំកក់។":"Opening WhatsApp with your booking request.";
         window.location.href="https://wa.me/85560991299?text="+encodeURIComponent(message);
+      });
+      const smallerButton=document.getElementById("textSmaller");
+      const largerButton=document.getElementById("textLarger");
+      const contrastButton=document.getElementById("contrastToggle");
+      let textScale=0;
+      function updateTextScale(){
+        document.documentElement.classList.toggle("large-text",textScale>0);
+        const khmer=document.documentElement.lang==="km";
+        languageStatusForAccessibility.textContent=khmer
+          ? (textScale>0?"ទំហំអក្សរធំជាងមុន":"ទំហំអក្សរធម្មតា")
+          : (textScale>0?"Larger text enabled":"Default text size enabled");
+      }
+      const languageStatusForAccessibility=document.getElementById("languageStatus");
+      smallerButton.addEventListener("click",()=>{
+        textScale=Math.max(0,textScale-1);
+        updateTextScale();
+      });
+      largerButton.addEventListener("click",()=>{
+        textScale=Math.min(1,textScale+1);
+        updateTextScale();
+      });
+      contrastButton.addEventListener("click",()=>{
+        const enabled=!document.documentElement.classList.contains("high-contrast");
+        document.documentElement.classList.toggle("high-contrast",enabled);
+        contrastButton.setAttribute("aria-pressed",String(enabled));
+        languageStatusForAccessibility.textContent=document.documentElement.lang==="km"
+          ? (enabled?"បានបើកពណ៌កម្រិតច្បាស់":"បានបិទពណ៌កម្រិតច្បាស់")
+          : (enabled?"High contrast enabled":"High contrast disabled");
       });
       const installButton=document.getElementById("installAppButton");
       const installHelp=document.getElementById("installHelp");
