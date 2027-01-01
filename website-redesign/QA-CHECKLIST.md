@@ -26,6 +26,13 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Language changes update the document language.
 - [x] Language change is announced through a polite live region for screen-reader users.
 - [x] Reduced-motion preference is respected.
+- [x] PWA install button has a text label and announces outcomes through the screen-reader status region.
+- [x] Browser-specific installation instructions are available for Android, iOS/iPadOS and desktop.
+- [x] Service worker registration is restricted to secure contexts.
+- [ ] Test Android Chrome install prompt and home-screen launch.
+- [ ] Test iOS Safari Add to Home Screen and icon appearance.
+- [ ] Test Chrome / Edge desktop installation and standalone launch.
+- [ ] Test offline homepage after one successful online visit and verify cached resources.
 - [ ] Test every navigation and contact link with keyboard only.
 - [ ] Test English and Khmer language changes with TalkBack on Android.
 - [ ] Listen to the new Japanese massage section in both languages using TalkBack.
@@ -56,7 +63,8 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [ ] Validate HTML with an HTML validator.
 - [ ] Validate structured data with Google's Rich Results Test / Schema Markup Validator.
 - [ ] Check external links and mobile rendering.
-- [ ] Confirm GitHub Pages preview configuration.
+- [x] Web app manifest, app icon and service worker files are present.
+- [ ] Confirm GitHub Pages preview configuration and PWA scope under `/seeinghands9massage/`.
 
 ## Release approval
 
