@@ -206,6 +206,13 @@ jobs:
               if item not in source:
                   raise SystemExit(f"Missing accessible gallery viewer requirement: {item}")
 
+          # Prevent a runtime temporal-dead-zone error in the gallery caption language.
+          gallery_function = source.split("function showGalleryPhoto(index){", 1)[1].split("function closeGalleryPhoto(){", 1)[0]
+          language_declaration = gallery_function.find('const khmer=document.documentElement.lang==="km";')
+          caption_use = gallery_function.find("galleryViewerCaption.textContent=")
+          if language_declaration < 0 or caption_use < 0 or language_declaration > caption_use:
+              raise SystemExit("Gallery language must be initialized before it is used in the caption.")
+
           # Check external links for safe new-tab behavior and supported URI schemes.
           class LinkAudit(HTMLParser):
               def __init__(self):
