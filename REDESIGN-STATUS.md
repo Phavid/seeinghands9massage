@@ -14,6 +14,7 @@ Date: 2027-01-01
 - Added keyboard focus visibility, skip navigation, semantic landmarks, reduced-motion support, and a polite live announcement when the language changes for TalkBack/screen-reader users.
 - Added a QA and release checklist.
 - Added a bilingual Japanese massage information section covering Shiatsu and Anma traditions, potential relaxation and muscle-tension benefits, evidence limitations, client safety guidance, and links to research sources.
+- Added PWA support: web app manifest, scalable app icon, accessible install button and browser-specific installation guidance, plus a service worker that caches the homepage shell and logo for basic offline access.
 - Added a GitHub Actions archive/photo audit workflow definition. The workflow has not executed; no archive contents or photo contents are claimed to have been inspected.
 
 ## Static checks completed
@@ -26,6 +27,7 @@ Date: 2027-01-01
 - Confirmed the prototype does not advertise unconfirmed head, oil, Thai, or Khmer massage services.
 - Confirmed the Japanese massage section, Shiatsu / Anma descriptions, bilingual text hooks, research caveat, safety notice and three external research links are present.
 - Rechecked HTML IDs and in-page navigation: no duplicate IDs and no missing anchor targets.
+- Confirmed PWA manifest, app icon, service worker, install button, platform instructions and secure-context registration are included in source.
 
 ## Pending
 
@@ -33,6 +35,7 @@ Date: 2027-01-01
 - Inspect all 12 dated JPG photographs before selecting gallery images and writing meaningful alt text.
 - Owner review of Khmer copy, Japanese massage technique descriptions, prices, hours, address and links.
 - Test the site on Android with TalkBack and at different screen sizes.
+- Test PWA installation on Android Chrome, iOS Safari and desktop Chrome / Edge, plus offline behavior after first load.
 - Validate HTML, structured data, and external links.
 - No publishing workflow has been run.
 - The `main` branch and live website have not been changed. The redesign has not been published.
