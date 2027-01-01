@@ -167,6 +167,14 @@ jobs:
               'galleryViewer.showModal()',
               'galleryViewer.addEventListener("close"',
               'galleryReturnFocus.focus()',
+              'id="galleryPrevious"',
+              'id="galleryNext"',
+              'showGalleryPhoto(galleryPhotoIndex-1)',
+              'showGalleryPhoto(galleryPhotoIndex+1)',
+              'galleryPhotoIndex=(index+galleryPhotos.length)%galleryPhotos.length',
+              'aria-live="polite" aria-atomic="true"',
+              'Gallery photo navigation',
+
               'document.querySelectorAll(".gallery-card img").forEach(img=>{',
           )
           for item in gallery_checks:
