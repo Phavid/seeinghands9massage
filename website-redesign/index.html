@@ -576,6 +576,15 @@
       const galleryNext=document.getElementById("galleryNext");
       galleryPrevious.addEventListener("click",()=>showGalleryPhoto(galleryPhotoIndex-1));
       galleryNext.addEventListener("click",()=>showGalleryPhoto(galleryPhotoIndex+1));
+      galleryViewer.addEventListener("keydown",event=>{
+        if(event.key==="ArrowLeft"){
+          event.preventDefault();
+          showGalleryPhoto(galleryPhotoIndex-1);
+        }else if(event.key==="ArrowRight"){
+          event.preventDefault();
+          showGalleryPhoto(galleryPhotoIndex+1);
+        }
+      });
       document.querySelectorAll(".gallery-card img").forEach(img=>{
         img.setAttribute("role","button");
         img.setAttribute("tabindex","0");
