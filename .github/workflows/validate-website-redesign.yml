@@ -48,7 +48,24 @@ jobs:
           robots = Path("website-redesign/robots.txt").read_text(encoding="utf-8")
           if "sitemap.xml" not in robots:
               raise SystemExit("robots.txt does not reference sitemap.xml")
-          print("PASS: JSON-LD, both service prices, XML sitemap and robots.txt.")
+          for page, expected_name, expected_price in [
+              ("japanese-style-massage.html", "Japanese Style Massage", "7.50"),
+              ("foot-massage.html", "Foot Massage", "10.00"),
+          ]:
+              page_path = Path("website-redesign") / page
+              page_html = page_path.read_text(encoding="utf-8")
+              if f'<title>{expected_name} | Seeing Hands 9 Massage By Blind, Kampot</title>' not in page_html:
+                  raise SystemExit(f"Missing or incorrect title on {page}")
+              if f'<link rel="canonical" href="https://phavid.github.io/seeinghands9massage/{page}">' not in page_html:
+                  raise SystemExit(f"Missing canonical URL on {page}")
+              page_start = page_html.find('<script type="application/ld+json">')
+              page_end = page_html.find('</script>', page_start)
+              page_data = json.loads(page_html[page_html.find('>', page_start) + 1:page_end])
+              if page_data.get("@type") != "Service" or page_data.get("name") != expected_name:
+                  raise SystemExit(f"Incorrect service structured data on {page}")
+              if page_data.get("offers", {}).get("price") != expected_price:
+                  raise SystemExit(f"Incorrect service price on {page}")
+          print("PASS: JSON-LD, both service prices, service detail pages, XML sitemap and robots.txt.")
           PY
 
       - name: Validate HTML structure, IDs, anchors, image alternatives and local assets
@@ -217,7 +234,7 @@ jobs:
           import re
           root = Path("website-redesign")
           sw = (root / "sw.js").read_text(encoding="utf-8")
-          if 'const CACHE_NAME = "seeinghands9-pwa-v2";' not in sw:
+          if 'const CACHE_NAME = "seeinghands9-pwa-v3";' not in sw:
               raise SystemExit("Unexpected service-worker cache version")
           block = sw.split("const APP_SHELL = [", 1)[1].split("];", 1)[0]
           urls = re.findall(r'"(/seeinghands9massage/[^"]+)"', block)
