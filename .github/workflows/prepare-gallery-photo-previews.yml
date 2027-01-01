@@ -1,0 +1,120 @@
+name: Prepare natural gallery photo previews
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - website/redesign-2027
+    paths:
+      - ".github/workflows/prepare-gallery-photo-previews.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website development branch
+        uses: actions/checkout@v4
+        with:
+          ref: website/redesign-2027
+
+      - name: Check out untouched original photos from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-originals
+          sparse-checkout: images
+          sparse-checkout-cone-mode: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Create restrained photo derivatives and comparison sheets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageEnhance, ImageFilter, ImageDraw
+          import json, hashlib
+
+          names = [
+              "IMG_20250709_143505.jpg",
+              "IMG_20250709_143539.jpg",
+              "IMG_20250709_143610.jpg",
+              "IMG_20250709_143638.jpg",
+              "IMG_20250709_143743.jpg",
+              "IMG_20250709_143755.jpg",
+              "IMG_20250709_155101.jpg",
+              "IMG_20250709_155428.jpg",
+          ]
+          source = Path("source-originals/images")
+          output = Path("photo-preview/derivatives")
+          output.mkdir(parents=True, exist_ok=True)
+          report = []
+          for name in names:
+              src = source / name
+              if not src.is_file():
+                  raise SystemExit(f"Missing original image: {src}")
+              with Image.open(src) as im:
+                  original = ImageOps.exif_transpose(im).convert("RGB")
+                  # Conservative global photographic adjustments only. No content-aware edits.
+                  result = ImageEnhance.Color(original).enhance(1.025)
+                  result = ImageEnhance.Contrast(result).enhance(1.035)
+                  result = ImageEnhance.Brightness(result).enhance(1.015)
+                  result = result.filter(ImageFilter.UnsharpMask(radius=1.0, percent=35, threshold=4))
+                  out = output / name.replace(".jpg", "-natural.jpg")
+                  result.save(out, "JPEG", quality=91, optimize=True, progressive=True)
+                  report.append({
+                      "file": name,
+                      "original_size": list(original.size),
+                      "original_bytes": src.stat().st_size,
+                      "derivative": str(out),
+                      "derivative_bytes": out.stat().st_size,
+                      "original_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+                      "derivative_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
+                      "adjustments": "Color 1.025x; contrast 1.035x; brightness 1.015x; subtle unsharp mask radius 1.0, percent 35, threshold 4"
+                  })
+
+          # Build paired, labelled previews to make visual comparison straightforward.
+          thumbs = []
+          for item in report:
+              name = item["file"]
+              with Image.open(source / name) as im:
+                  before = ImageOps.exif_transpose(im).convert("RGB")
+              with Image.open(item["derivative"]) as im:
+                  after = im.convert("RGB")
+              panels = []
+              for label, image in (("ORIGINAL", before), ("NATURAL PREVIEW", after)):
+                  image.thumbnail((420, 300))
+                  panel = Image.new("RGB", (440, 345), "white")
+                  panel.paste(image, ((440-image.width)//2, 8))
+                  ImageDraw.Draw(panel).text((12, 318), f"{label} — {name}", fill="black")
+                  panels.append(panel)
+              pair = Image.new("RGB", (880, 345), (238,238,238))
+              pair.paste(panels[0], (0,0))
+              pair.paste(panels[1], (440,0))
+              thumbs.append(pair)
+          sheet = Image.new("RGB", (880, len(thumbs)*345), (230,230,230))
+          for i, pair in enumerate(thumbs):
+              sheet.paste(pair, (0, i*345))
+          sheet.save("photo-preview/before-after-contact-sheet.jpg", quality=88, optimize=True)
+          Path("photo-preview/photo-processing-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+          Path("photo-preview/README.txt").write_text(
+              "Preview only — not yet approved for the website. Original repository files in main were checked out read-only and were not changed. Derivatives use conservative global brightness, colour, contrast and sharpening adjustments only. Inspect the paired contact sheet at full size before deciding whether any derivative is suitable. No face/body/object edits or generative replacements were used.\n",
+              encoding="utf-8"
+          )
+          print(f"Prepared {len(report)} derivative previews.")
+          PY
+
+      - name: Upload comparison previews for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: seeinghands9-gallery-photo-previews
+          path: photo-preview/
+          retention-days: 14
