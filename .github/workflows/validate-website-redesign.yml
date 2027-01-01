@@ -277,6 +277,20 @@ jobs:
               if target not in homepage:
                   raise SystemExit(f"Homepage is missing a link to {target}")
 
+          # Both service pages must expose keyboard skip navigation and translated page headings.
+          for page in pages[1:]:
+              service_html = page.read_text(encoding="utf-8")
+              required_accessibility = (
+                  'class="skip-link" href="#main"',
+                  '<main id="main" tabindex="-1">',
+                  '<h1 data-en=',
+                  'data-km=',
+                  'id="languageStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"',
+              )
+              for item in required_accessibility:
+                  if item not in service_html:
+                      raise SystemExit(f"{page.name}: missing service-page accessibility feature {item}")
+
           rates = {"Japanese Style Massage": 7.50, "Foot Massage": 10.00}
           expected = {
               ("Japanese Style Massage", 1): 7.50,
