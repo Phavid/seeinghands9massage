@@ -69,6 +69,7 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Gallery photo accessible names switch between Khmer and English.
 - [x] Added previous and next photo buttons to the enlarged gallery dialog; navigation wraps between the first and last photo.
 - [x] Current gallery caption and photo position are announced through a polite live region.
+- [x] Gallery dialog supports Left/Right Arrow keyboard navigation in addition to the previous/next buttons; Escape closes the native dialog.
 - [x] Previous/next button names and their group label are localized in Khmer and English.
 - [ ] Test previous/next navigation, caption announcements and focus handling with TalkBack on Android.
 - [ ] Test enlarged photo dialog, close behavior and focus return with TalkBack and keyboard on Android/desktop.
