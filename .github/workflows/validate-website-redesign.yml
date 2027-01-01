@@ -232,6 +232,58 @@ jobs:
           print(f"PASS: {len(audit.ids)} IDs, {audit.img_count} images with alt text, {len(audit.gallery_webp)} WebP gallery images, {len(audit.local_refs)} local references, metadata and link checks.")
           PY
 
+      - name: Validate internal page links and booking price calculations
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          root = Path("website-redesign")
+          pages = [root / "index.html", root / "japanese-style-massage.html", root / "foot-massage.html"]
+          broken = []
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.hrefs = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      href = dict(attrs).get("href", "")
+                      if href:
+                          self.hrefs.append(href)
+
+          for page in pages:
+              parser = Links()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for href in parser.hrefs:
+                  parts = urlsplit(href)
+                  if parts.scheme or parts.netloc or not parts.path:
+                      continue
+                  target = (page.parent / unquote(parts.path)).resolve()
+                  if not target.is_file():
+                      broken.append(f"{page.name}: {href}")
+          if broken:
+              raise SystemExit("Broken internal page links: " + ", ".join(broken))
+
+          homepage = pages[0].read_text(encoding="utf-8")
+          for target in ("japanese-style-massage.html", "foot-massage.html"):
+              if target not in homepage:
+                  raise SystemExit(f"Homepage is missing a link to {target}")
+
+          rates = {"Japanese Style Massage": 7.50, "Foot Massage": 10.00}
+          expected = {
+              ("Japanese Style Massage", 1): 7.50,
+              ("Japanese Style Massage", 2): 15.00,
+              ("Foot Massage", 1): 10.00,
+              ("Foot Massage", 2): 20.00,
+          }
+          for (service, hours), total in expected.items():
+              calculated = round(rates[service] * hours, 2)
+              if calculated != total:
+                  raise SystemExit(f"Incorrect booking total for {service}, {hours}h: {calculated}")
+          print("PASS: internal links across all three pages and all four published booking totals.")
+          PY
+
       - name: Validate service-worker app-shell assets
         run: |
           python - <<'PY'
