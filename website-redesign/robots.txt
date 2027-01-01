@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phavid.github.io/seeinghands9massage/sitemap.xml
