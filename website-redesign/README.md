@@ -23,6 +23,7 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 15. Accessibility display controls for larger text and a high-contrast presentation, with screen-reader labels and live status announcements in English and Khmer.
 16. Gallery photos can be opened in an enlarged native dialog using touch, Enter or Space; closing the dialog returns keyboard focus to the selected photo.
 17. The enlarged gallery viewer includes previous/next photo controls, wraps at the ends, announces the current caption and position, and localizes navigation labels.
+18. The gallery viewer also supports Left/Right Arrow keys for photo navigation; Escape closes the native dialog.
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
