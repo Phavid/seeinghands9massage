@@ -99,6 +99,16 @@
     .booking-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
     .booking-option{background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:1rem}
     .booking-option p{margin:.3rem 0 .8rem;color:var(--muted)}
+    .booking-form{margin-top:1.25rem;padding:1.25rem;border:1px solid var(--line);border-radius:1rem;background:#f8f2e9}
+    .booking-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .booking-field{display:grid;gap:.35rem}
+    .booking-field label{font-weight:750;color:var(--brown)}
+    .booking-field input,.booking-field select,.booking-field textarea{width:100%;min-height:48px;padding:.7rem .8rem;border:1px solid #8a7b70;border-radius:.55rem;background:#fff;color:var(--ink);font:inherit}
+    .booking-field textarea{min-height:100px;resize:vertical}
+    .booking-field input:focus-visible,.booking-field select:focus-visible,.booking-field textarea:focus-visible{outline:3px solid #075fbd;outline-offset:2px}
+    .booking-form .button{margin-top:1rem;cursor:pointer;font:inherit}
+    .booking-status{margin-top:.75rem;font-weight:650}
+    @media(max-width:600px){.booking-fields{grid-template-columns:1fr}}
     @media(max-width:760px){.story-grid,.booking-options{grid-template-columns:1fr}}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:760px){.hero{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.nav-inner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.nav-inner a{white-space:nowrap}.service-grid{grid-template-columns:1fr}}
@@ -352,6 +362,41 @@
       <h2 data-en="Contact and booking" data-km="ទំនាក់ទំនង និងការកក់">Contact and booking</h2>
       <p class="section-intro" data-en="For a booking, please send us your preferred service, date, and time. We will reply to confirm the appointment." data-km="ដើម្បីកក់ សូមផ្ញើឈ្មោះសេវាកម្ម កាលបរិច្ឆេទ និងម៉ោងដែលអ្នកចង់មក។ យើងនឹងឆ្លើយតបដើម្បីបញ្ជាក់ការណាត់ជួប។">For a booking, please send us your preferred service, date, and time. We will reply to confirm the appointment.</p>
 
+      <form class="booking-form" id="bookingRequestForm">
+        <h3 data-en="Prepare your booking message" data-km="រៀបចំសារស្នើសុំកក់សេវា">Prepare your booking message</h3>
+        <p class="note" id="bookingFormHelp" data-en="Choose a service, date and preferred start time. WhatsApp will open with your message ready to send. Your details are not saved on this website." data-km="ជ្រើសរើសសេវាកម្ម កាលបរិច្ឆេទ និងម៉ោងចាប់ផ្ដើមដែលអ្នកចង់បាន។ WhatsApp នឹងបើកជាមួយសារដែលបានរៀបចំរួច។ គេហទំព័រនេះមិនរក្សាទុកព័ត៌មានរបស់អ្នកទេ។">Choose a service, date and preferred start time. WhatsApp will open with your message ready to send. Your details are not saved on this website.</p>
+        <div class="booking-fields">
+          <div class="booking-field">
+            <label for="bookingService" data-en="Massage service" data-km="ប្រភេទសេវាម៉ាស្សា">Massage service</label>
+            <select id="bookingService" name="service" required>
+              <option value="Japanese Style Massage" data-en="Japanese Style Massage — USD $7.50/hour" data-km="ម៉ាស្សាបែបជប៉ុន — ៧.៥០ ដុល្លារ/ម៉ោង">Japanese Style Massage — USD $7.50/hour</option>
+              <option value="Foot Massage" data-en="Foot Massage — USD $10.00/hour" data-km="ម៉ាស្សាជើង — ១០ ដុល្លារ/ម៉ោង">Foot Massage — USD $10.00/hour</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label for="bookingDate" data-en="Preferred date" data-km="កាលបរិច្ឆេទដែលចង់មក">Preferred date</label>
+            <input id="bookingDate" name="date" type="date" required aria-describedby="bookingFormHelp">
+          </div>
+          <div class="booking-field">
+            <label for="bookingTime" data-en="Preferred start time" data-km="ម៉ោងចាប់ផ្ដើមដែលចង់បាន">Preferred start time</label>
+            <input id="bookingTime" name="time" type="time" min="06:00" max="22:00" required>
+          </div>
+          <div class="booking-field">
+            <label for="bookingDuration" data-en="Session duration" data-km="រយៈពេលម៉ាស្សា">Session duration</label>
+            <select id="bookingDuration" name="duration">
+              <option value="1 hour" data-en="1 hour" data-km="១ ម៉ោង">1 hour</option>
+              <option value="2 hours" data-en="2 hours" data-km="២ ម៉ោង">2 hours</option>
+            </select>
+          </div>
+          <div class="booking-field" style="grid-column:1/-1">
+            <label for="bookingNote" data-en="Additional note (optional)" data-km="ព័ត៌មានបន្ថែម (មិនចាំបាច់)">Additional note (optional)</label>
+            <textarea id="bookingNote" name="note" rows="3" maxlength="300"></textarea>
+          </div>
+        </div>
+        <button class="button primary" type="submit" data-en="Continue to WhatsApp" data-km="បន្តទៅ WhatsApp">Continue to WhatsApp</button>
+        <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
+      </form>
+
       <div class="booking-options">
         <div class="booking-option">
           <h3 data-en="Japanese Style Massage" data-km="ម៉ាស្សាបែបជប៉ុន">Japanese Style Massage</h3>
@@ -446,6 +491,30 @@
         document.getElementById("languageStatus").textContent=khmer?"ភាសាគេហទំព័របានប្ដូរទៅជាភាសាខ្មែរ":"Website language changed to English";
       }
       button.addEventListener("click",()=>setLanguage(button.dataset.language==="km"?"en":"km"));
+      const bookingForm=document.getElementById("bookingRequestForm");
+      const bookingDate=document.getElementById("bookingDate");
+      const localToday=()=>{
+        const now=new Date();
+        const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+        return local.toISOString().slice(0,10);
+      };
+      bookingDate.min=localToday();
+      bookingForm.addEventListener("submit",event=>{
+        event.preventDefault();
+        if(!bookingForm.reportValidity()) return;
+        const formData=new FormData(bookingForm);
+        const service=formData.get("service");
+        const date=formData.get("date");
+        const time=formData.get("time");
+        const duration=formData.get("duration");
+        const note=String(formData.get("note")||"").trim();
+        const khmer=document.documentElement.lang==="km";
+        const message=khmer
+          ? "សួស្តី Seeing Hands 9 ខ្ញុំចង់ស្នើសុំកក់សេវា៖\nសេវាកម្ម៖ "+service+"\nកាលបរិច្ឆេទ៖ "+date+"\nម៉ោងចាប់ផ្ដើម៖ "+time+"\nរយៈពេល៖ "+duration+(note?"\nព័ត៌មានបន្ថែម៖ "+note:"")+"\nសូមជួយបញ្ជាក់ថាមានពេលទំនេរឬអត់។"
+          : "Hello Seeing Hands 9, I would like to request a booking:\nService: "+service+"\nDate: "+date+"\nPreferred start time: "+time+"\nDuration: "+duration+(note?"\nAdditional note: "+note:"")+"\nPlease confirm availability.";
+        document.getElementById("bookingStatus").textContent=khmer?"កំពុងបើក WhatsApp ដើម្បីផ្ញើសារស្នើសុំកក់។":"Opening WhatsApp with your booking request.";
+        window.location.href="https://wa.me/85560991299?text="+encodeURIComponent(message);
+      });
       const installButton=document.getElementById("installAppButton");
       const installHelp=document.getElementById("installHelp");
       const languageStatus=document.getElementById("languageStatus");
