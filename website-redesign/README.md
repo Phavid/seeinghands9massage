@@ -25,6 +25,8 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 17. The enlarged gallery viewer includes previous/next photo controls, wraps at the ends, announces the current caption and position, and localizes navigation labels.
 18. The gallery viewer also supports Left/Right Arrow keys for photo navigation; Escape closes the native dialog.
 19. The enlarged viewer is constrained to the dynamic viewport, scrolls internally when needed, and keeps previous/next controls side by side.
+20. Dedicated bilingual service detail pages explain Japanese Style Massage (Shiatsu / Anma) and Foot Massage, show confirmed prices, include booking links and service-specific structured data.
+21. The two service detail pages are linked from the homepage service cards and navigation, included in the XML sitemap, and precached by the updated PWA service worker (v3).
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
