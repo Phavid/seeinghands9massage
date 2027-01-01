@@ -72,6 +72,34 @@ jobs:
                   f.write("\n\n")
           PY
 
+      - name: Extract HTML and documentation for side-by-side review
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          archives = [
+              "SeeingHands9_Bilingual_Website_Improved_KH_EN.zip",
+              "SeeingHands9_Bilingual_Website_Improved_KH_EN_REVISED.zip",
+              "SeeingHands9_Bilingual_Website_Package_With_Official_Logo.zip",
+          ]
+          wanted = (".html", ".htm", ".md", ".txt", ".css", ".js", ".json")
+          root = Path("audit-output/extracted-text")
+          for archive in archives:
+              target = root / Path(archive).stem
+              target.mkdir(parents=True, exist_ok=True)
+              with zipfile.ZipFile(archive) as z:
+                  for info in z.infolist():
+                      if info.is_dir() or not info.filename.lower().endswith(wanted):
+                          continue
+                      relative = Path(info.filename)
+                      if relative.is_absolute() or ".." in relative.parts:
+                          continue
+                      destination = target / relative
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(z.read(info))
+          print("Extracted HTML, CSS, JS, JSON and documentation into audit-output.")
+          PY
+
       - name: Create contact sheet of repository photos
         run: |
           python - <<'PY'
