@@ -33,6 +33,7 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] PWA install button has a text label and announces outcomes through the screen-reader status region.
 - [x] Added a bilingual booking request form with programmatically associated labels and native required-field validation.
 - [x] Booking form creates a WhatsApp message using the selected service, date, time, duration and optional note.
+- [x] Booking form shows a bilingual live price summary for the selected service and duration and includes the calculated total in the WhatsApp request.
 - [x] Booking form announces the WhatsApp handoff and states that booking details are not stored on the website.
 - [x] Booking date cannot be earlier than the visitor's local current date; start-time limits respect the shop's closing time and selected duration.
 - [x] Added native buttons to enable larger text and high-contrast display.
