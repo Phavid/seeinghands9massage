@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#3b2924"/>
+  <circle cx="256" cy="238" r="174" fill="#fffefa" stroke="#d9a44a" stroke-width="18"/>
+  <text x="256" y="278" text-anchor="middle" font-family="Georgia,serif" font-size="126" font-weight="700" fill="#3b2924">SH9</text>
+  <path d="M112 365h288" stroke="#d9a44a" stroke-width="14" stroke-linecap="round"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fffefa">MASSAGE</text>
+</svg>
