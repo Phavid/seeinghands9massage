@@ -31,6 +31,9 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Booking form creates a WhatsApp message using the selected service, date, time, duration and optional note.
 - [x] Booking form announces the WhatsApp handoff and states that booking details are not stored on the website.
 - [x] Booking date cannot be earlier than the visitor's local current date; start-time limits respect the shop's closing time and selected duration.
+- [x] Added native buttons to enable larger text and high-contrast display.
+- [x] Accessibility control names update in English and Khmer and state changes are announced through the live status region.
+- [ ] Test larger text and high-contrast controls with TalkBack, browser zoom and Android display settings; verify all content remains readable.
 - [ ] Test booking form with TalkBack in Khmer and English and verify WhatsApp message content on Android.
 - [x] Browser-specific installation instructions are available for Android, iOS/iPadOS and desktop.
 - [x] Service worker registration is restricted to secure contexts.
