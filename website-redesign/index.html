@@ -84,6 +84,13 @@
     .photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
     .gallery-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:#fff;box-shadow:0 8px 24px rgba(45,35,25,.08)}
     .gallery-card img{display:block;width:100%;height:230px;object-fit:cover;background:#eee}
+    .gallery-card img[role="button"]{cursor:zoom-in}
+    .gallery-card img[role="button"]:focus-visible{outline:4px solid #075fbd;outline-offset:-4px}
+    .gallery-viewer{width:min(94vw,1000px);max-width:1000px;max-height:92vh;padding:1rem;border:2px solid var(--gold);border-radius:1rem;background:var(--paper);color:var(--ink)}
+    .gallery-viewer::backdrop{background:rgba(0,0,0,.82)}
+    .gallery-viewer img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;object-fit:contain}
+    .gallery-viewer p{margin:.7rem 0;text-align:center;font-weight:700}
+    .gallery-viewer button{display:block;min-height:46px;margin:0 0 .8rem auto;padding:.5rem 1rem;border:2px solid var(--brown);border-radius:.5rem;background:var(--brown);color:#fff;font:inherit;font-weight:750;cursor:pointer}
     .gallery-card figcaption{padding:.8rem .95rem;color:var(--brown);font-weight:700}
     .gallery-feature{grid-column:span 2}
     .gallery-feature img{height:300px}
@@ -321,6 +328,11 @@
           <figcaption data-en="Our massage space" data-km="ទីធ្លាម៉ាស្សារបស់យើង">Our massage space</figcaption>
         </figure>
       </div>
+      <dialog class="gallery-viewer" id="galleryViewer" aria-labelledby="galleryViewerCaption">
+        <button type="button" id="galleryViewerClose" data-en="Close enlarged photo" data-km="បិទរូបភាពពង្រីក">Close enlarged photo</button>
+        <img id="galleryViewerImage" alt="">
+        <p id="galleryViewerCaption"></p>
+      </dialog>
 
     </section>
 
@@ -542,6 +554,43 @@
           : "Hello Seeing Hands 9, I would like to request a booking:\nService: "+service+"\nDate: "+date+"\nPreferred start time: "+time+"\nDuration: "+duration+(note?"\nAdditional note: "+note:"")+"\nPlease confirm availability.";
         document.getElementById("bookingStatus").textContent=khmer?"កំពុងបើក WhatsApp ដើម្បីផ្ញើសារស្នើសុំកក់។":"Opening WhatsApp with your booking request.";
         window.location.href="https://wa.me/85560991299?text="+encodeURIComponent(message);
+      });
+      const galleryViewer=document.getElementById("galleryViewer");
+      const galleryViewerImage=document.getElementById("galleryViewerImage");
+      const galleryViewerCaption=document.getElementById("galleryViewerCaption");
+      const galleryViewerClose=document.getElementById("galleryViewerClose");
+      let galleryReturnFocus=null;
+      document.querySelectorAll(".gallery-card img").forEach(img=>{
+        img.setAttribute("role","button");
+        img.setAttribute("tabindex","0");
+        img.setAttribute("aria-haspopup","dialog");
+        img.setAttribute("aria-label",document.documentElement.lang==="km"?"បើករូបភាពធំ៖ "+img.alt:"Open enlarged photo: "+img.alt);
+        img.addEventListener("click",()=>openGalleryPhoto(img));
+        img.addEventListener("keydown",event=>{
+          if(event.key==="Enter" || event.key===" "){
+            event.preventDefault();
+            openGalleryPhoto(img);
+          }
+        });
+      });
+      function openGalleryPhoto(img){
+        galleryReturnFocus=img;
+        galleryViewerImage.src=img.currentSrc||img.src;
+        galleryViewerImage.alt=img.alt;
+        galleryViewerCaption.textContent=img.closest("figure").querySelector("figcaption").textContent;
+        if(typeof galleryViewer.showModal==="function") galleryViewer.showModal();
+        else window.open(galleryViewerImage.src,"_blank","noopener");
+        galleryViewerClose.focus();
+      }
+      function closeGalleryPhoto(){
+        if(galleryViewer.open) galleryViewer.close();
+      }
+      galleryViewerClose.addEventListener("click",closeGalleryPhoto);
+      galleryViewer.addEventListener("click",event=>{
+        if(event.target===galleryViewer) closeGalleryPhoto();
+      });
+      galleryViewer.addEventListener("close",()=>{
+        if(galleryReturnFocus) galleryReturnFocus.focus();
       });
       const smallerButton=document.getElementById("textSmaller");
       const largerButton=document.getElementById("textLarger");
