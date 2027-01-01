@@ -1,10 +1,18 @@
-const CACHE_NAME = "seeinghands9-pwa-v1";
+const CACHE_NAME = "seeinghands9-pwa-v2";
 const APP_SHELL = [
   "/seeinghands9massage/",
   "/seeinghands9massage/index.html",
   "/seeinghands9massage/logo.png",
   "/seeinghands9massage/app-icon.svg",
-  "/seeinghands9massage/manifest.webmanifest"
+  "/seeinghands9massage/manifest.webmanifest",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_143505-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_143539-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_143610-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_143638-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_143743-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_143755-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_155101-natural.webp",
+  "/seeinghands9massage/assets/gallery/processed/IMG_20250709_155428-natural.webp"
 ];
 
 self.addEventListener("install", event => {
