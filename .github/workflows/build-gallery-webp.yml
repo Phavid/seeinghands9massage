@@ -1,0 +1,113 @@
+name: Build optimized gallery WebP assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - website/redesign-2027
+    paths:
+      - ".github/workflows/build-gallery-webp.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-webp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website development branch
+        uses: actions/checkout@v4
+        with:
+          ref: website/redesign-2027
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check out untouched original photos from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-originals
+          sparse-checkout: images
+          sparse-checkout-cone-mode: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Convert approved photo previews to optimized WebP derivatives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import hashlib, json
+
+          names = [
+              "IMG_20250709_143505",
+              "IMG_20250709_143539",
+              "IMG_20250709_143610",
+              "IMG_20250709_143638",
+              "IMG_20250709_143743",
+              "IMG_20250709_143755",
+              "IMG_20250709_155101",
+              "IMG_20250709_155428",
+          ]
+          source = Path("source-originals/images")
+          output = Path("website-redesign/assets/gallery/processed")
+          output.mkdir(parents=True, exist_ok=True)
+          report = []
+          for stem in names:
+              src = source / f"{stem}.jpg"
+              if not src.is_file():
+                  raise SystemExit(f"Missing original photo: {src}")
+              with Image.open(src) as im:
+                  original = ImageOps.exif_transpose(im).convert("RGB")
+                  # Conservative, non-generative global adjustments only.
+                  from PIL import ImageEnhance, ImageFilter
+                  derivative = ImageEnhance.Color(original).enhance(1.025)
+                  derivative = ImageEnhance.Contrast(derivative).enhance(1.035)
+                  derivative = ImageEnhance.Brightness(derivative).enhance(1.015)
+                  derivative = derivative.filter(ImageFilter.UnsharpMask(radius=1.0, percent=35, threshold=4))
+                  dest = output / f"{stem}-natural.webp"
+                  derivative.save(dest, "WEBP", quality=86, method=6)
+                  report.append({
+                      "original": str(src),
+                      "original_bytes": src.stat().st_size,
+                      "original_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+                      "webp": str(dest),
+                      "webp_bytes": dest.stat().st_size,
+                      "webp_sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+                      "width": derivative.width,
+                      "height": derivative.height
+                  })
+          Path("gallery-webp-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+          total_original = sum(x["original_bytes"] for x in report)
+          total_webp = sum(x["webp_bytes"] for x in report)
+          print(f"Original total: {total_original} bytes")
+          print(f"WebP total: {total_webp} bytes")
+          print(f"Reduction: {(1-total_webp/total_original)*100:.1f}%")
+          for item in report:
+              print(f"{item['webp']}: {item['original_bytes']} -> {item['webp_bytes']} bytes")
+          PY
+
+      - name: Commit WebP derivatives to development branch only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website-redesign/assets/gallery/processed/*.webp
+          if git diff --cached --quiet; then
+            echo "No WebP changes to commit."
+          else
+            git commit -m "Add optimized WebP gallery photo derivatives"
+            git push origin HEAD:website/redesign-2027
+          fi
+
+      - name: Upload WebP conversion report
+        uses: actions/upload-artifact@v4
+        with:
+          name: seeinghands9-gallery-webp-report
+          path: gallery-webp-report.json
+          retention-days: 14
