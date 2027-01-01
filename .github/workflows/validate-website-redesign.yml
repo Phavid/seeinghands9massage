@@ -123,6 +123,23 @@ jobs:
           if 'el.setAttribute("lang",khmer?"km":"en")' not in source:
               raise SystemExit("Translated elements must receive their active language for screen readers.")
 
+          # Accessible booking form: labels, required fields, privacy note and WhatsApp handoff.
+          booking_checks = (
+              'id="bookingRequestForm"',
+              'for="bookingService"',
+              'for="bookingDate"',
+              'for="bookingTime"',
+              'for="bookingDuration"',
+              'id="bookingStatus" role="status" aria-live="polite"',
+              'window.location.href="https://wa.me/85560991299?text="+encodeURIComponent(message)',
+              'Your details are not saved on this website.',
+          )
+          for item in booking_checks:
+              if item not in source:
+                  raise SystemExit(f"Missing accessible booking requirement: {item}")
+          if 'bookingDuration.value==="2 hours"?"21:00":"22:00"' not in source:
+              raise SystemExit("Booking start-time limits do not match shop closing time.")
+
           # Check external links for safe new-tab behavior and supported URI schemes.
           class LinkAudit(HTMLParser):
               def __init__(self):
