@@ -68,6 +68,11 @@
     .service{border:1px solid var(--line);border-radius:1rem;padding:1.25rem;background:#fff}
     .service .price{font-size:1.65rem;font-weight:850;color:#8a5718;line-height:1.2;margin:.7rem 0}
     .service .unit{font-size:.9rem;font-weight:600;color:var(--muted)}
+    .service{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    .service:hover{transform:translateY(-3px);border-color:#d9a44a;box-shadow:0 12px 28px rgba(48,34,28,.12)}
+    .service-detail-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.4rem;padding:.45rem .8rem;border:1px solid var(--brown);border-radius:999px;color:var(--brown);font-weight:800;text-decoration:none}
+    .service-detail-link:hover{background:var(--brown);color:#fff}
+    @media(prefers-reduced-motion:reduce){.service{transition:none}.service:hover{transform:none}}
     .pill{display:inline-block;background:#f4ead8;color:#65451d;padding:.2rem .65rem;border-radius:999px;font-size:.82rem;font-weight:750}
     .hours{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;max-width:500px;padding:1rem;background:#f8f2e9;border-radius:.8rem}
     .hours strong{color:var(--green)}
@@ -240,6 +245,8 @@
       <a href="#gallery" data-en="Photo Gallery" data-km="វិចិត្រសាលរូបភាព">Photo Gallery</a>
       <a href="#japanese-massage" data-en="Japanese Massage Benefits" data-km="អត្ថប្រយោជន៍ម៉ាស្សាជប៉ុន">Japanese Massage Benefits</a>
       <a href="#services" data-en="Services & Prices" data-km="សេវាកម្ម និងតម្លៃ">Services & Prices</a>
+      <a href="japanese-style-massage.html" data-en="Japanese Massage Details" data-km="ព័ត៌មានម៉ាស្សាបែបជប៉ុន">Japanese Massage Details</a>
+      <a href="foot-massage.html" data-en="Foot Massage Details" data-km="ព័ត៌មានម៉ាស្សាជើង">Foot Massage Details</a>
       <a href="#hours" data-en="Opening Hours" data-km="ម៉ោងបើក">Opening Hours</a>
       <a href="#booking" data-en="Book / Contact" data-km="កក់ និងទំនាក់ទំនង">Book / Contact</a>
       <a href="#faq" data-en="FAQ" data-km="សំណួរញឹកញាប់">FAQ</a>
@@ -371,12 +378,14 @@
           <h3 data-en="Japanese Style Massage" data-km="ម៉ាស្សាបែបជប៉ុន">Japanese Style Massage</h3>
           <p data-en="A traditional Japanese-inspired massage session using attentive pressure and touch." data-km="ការម៉ាស្សាបែបជប៉ុន ដោយប្រើបច្ចេកទេសសង្កត់ និងការប៉ះម៉ាស្សាយ៉ាងយកចិត្តទុកដាក់។">A traditional Japanese-inspired massage session using attentive pressure and touch.</p>
           <div class="price">$7.50 <span class="unit" data-en="USD / hour" data-km="ដុល្លារ / ម៉ោង">USD / hour</span></div>
+          <a class="service-detail-link" href="japanese-style-massage.html" data-en="Explore Japanese Massage" data-km="ស្វែងយល់អំពីម៉ាស្សាបែបជប៉ុន">Explore Japanese Massage</a>
         </article>
         <article class="service">
           <span class="pill" data-en="Foot treatment" data-km="ម៉ាស្សាជើង">Foot treatment</span>
           <h3 data-en="Foot Massage" data-km="ម៉ាស្សាជើង">Foot Massage</h3>
           <p data-en="A relaxing foot massage for tired feet after a busy day of walking or travel." data-km="ការម៉ាស្សាជើងដើម្បីជួយសម្រាក បន្ទាប់ពីដើរ ឬធ្វើដំណើរពេញមួយថ្ងៃ។">A relaxing foot massage for tired feet after a busy day of walking or travel.</p>
           <div class="price">$10.00 <span class="unit" data-en="USD / hour" data-km="ដុល្លារ / ម៉ោង">USD / hour</span></div>
+          <a class="service-detail-link" href="foot-massage.html" data-en="Explore Foot Massage" data-km="ស្វែងយល់អំពីម៉ាស្សាជើង">Explore Foot Massage</a>
         </article>
       </div>
       <p class="note" data-en="Please contact us to confirm availability before visiting." data-km="សូមទាក់ទងមកយើង ដើម្បីបញ្ជាក់ពីភាពទំនេរមុនពេលមកហាង។">Please contact us to confirm availability before visiting.</p>
