@@ -10,6 +10,7 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Foot Massage is listed at USD $10.00 per hour.
 - [x] Added a dedicated bilingual Japanese Style Massage page with Shiatsu / Anma explanation, confirmed price and booking link.
 - [x] Added a dedicated bilingual Foot Massage page with confirmed price and booking link.
+- [x] Both service pages include a skip-to-main-content link, translated page heading, and a polite live announcement when the language changes.
 - [x] Homepage service cards and navigation link to both dedicated service pages.
 - [ ] Owner reviews and confirms the wording and actual techniques described on both service pages.
 - [x] Daily opening hours are shown as 6:00 AM–11:00 PM.
