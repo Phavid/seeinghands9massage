@@ -21,8 +21,35 @@ jobs:
         with:
           ref: website/redesign-2027
 
-      - name: Validate manifest JSON
-        run: python -m json.tool website-redesign/manifest.webmanifest > /dev/null
+      - name: Validate manifest, sitemap and structured business data
+        run: |
+          python -m json.tool website-redesign/manifest.webmanifest > /dev/null
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          html = Path("website-redesign/index.html").read_text(encoding="utf-8")
+          start = html.find('<script type="application/ld+json">')
+          if start < 0:
+              raise SystemExit("Missing JSON-LD structured data")
+          start = html.find('>', start) + 1
+          end = html.find('</script>', start)
+          if end < 0:
+              raise SystemExit("Unclosed JSON-LD block")
+          data = json.loads(html[start:end])
+          if data.get("@type") != "MassageTherapist":
+              raise SystemExit("Unexpected business structured-data type")
+          offers = data.get("hasOfferCatalog", {}).get("itemListElement", [])
+          expected = {("Japanese Style Massage", "7.50"), ("Foot Massage", "10.00")}
+          actual = {(o.get("itemOffered", {}).get("name"), o.get("price")) for o in offers}
+          if not expected.issubset(actual):
+              raise SystemExit(f"Structured service offers missing or incorrect: {actual}")
+          ET.parse("website-redesign/sitemap.xml")
+          robots = Path("website-redesign/robots.txt").read_text(encoding="utf-8")
+          if "sitemap.xml" not in robots:
+              raise SystemExit("robots.txt does not reference sitemap.xml")
+          print("PASS: JSON-LD, both service prices, XML sitemap and robots.txt.")
+          PY
 
       - name: Validate HTML structure, IDs, anchors, image alternatives and local assets
         run: |
