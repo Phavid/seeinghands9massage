@@ -16,6 +16,9 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 8. Search metadata and LocalBusiness structured data.
 9. Installable Progressive Web App (PWA), home-screen / desktop installation guidance, and offline homepage support.
 10. Responsive layout, keyboard support, and TalkBack testing.
+11. XML sitemap and robots.txt for search-engine discovery.
+12. Expanded Schema.org business data with service-specific USD offers, service area, languages and verified social profiles.
+13. Automated validation of structured data, sitemap XML and robots.txt.
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
