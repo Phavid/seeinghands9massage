@@ -20,6 +20,7 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 12. Expanded Schema.org business data with service-specific USD offers, service area, languages and verified social profiles.
 13. Automated validation of structured data, sitemap XML and robots.txt.
 14. Accessible bilingual booking request form that prepares a WhatsApp message from the selected service, date, time, duration and optional note. The website does not store booking details.
+15. Accessibility display controls for larger text and a high-contrast presentation, with screen-reader labels and live status announcements in English and Khmer.
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
