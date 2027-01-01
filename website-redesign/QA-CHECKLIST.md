@@ -64,6 +64,10 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Generate eight full-resolution WebP derivatives in the development branch; originals remain unchanged in `main`.
 - [x] Update the gallery to use same-origin WebP derivatives.
 - [x] Add the eight WebP files to the PWA app-shell precache and bump the cache version to v2.
+- [x] Added an enlarged native dialog for gallery photos with a caption and descriptive alternative text.
+- [x] Gallery photo controls support touch, Enter and Space, and return keyboard focus to the selected photo when closed.
+- [x] Gallery photo accessible names switch between Khmer and English.
+- [ ] Test enlarged photo dialog, close behavior and focus return with TalkBack and keyboard on Android/desktop.
 - [ ] Inspect all WebP files at full display size and verify browser rendering, TalkBack, and offline behavior.
 - [x] Use optimized same-origin WebP derivatives for faster loading and service-worker caching, while retaining originals and high-quality JPEG preview artifacts.
 - [ ] Verify image loading and caching behavior in a browser and on a mobile device.
