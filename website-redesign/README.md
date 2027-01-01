@@ -19,6 +19,7 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 11. XML sitemap and robots.txt for search-engine discovery.
 12. Expanded Schema.org business data with service-specific USD offers, service area, languages and verified social profiles.
 13. Automated validation of structured data, sitemap XML and robots.txt.
+14. Accessible bilingual booking request form that prepares a WhatsApp message from the selected service, date, time, duration and optional note. The website does not store booking details.
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
