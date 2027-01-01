@@ -22,6 +22,7 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 14. Accessible bilingual booking request form that prepares a WhatsApp message from the selected service, date, time, duration and optional note. The website does not store booking details.
 15. Accessibility display controls for larger text and a high-contrast presentation, with screen-reader labels and live status announcements in English and Khmer.
 16. Gallery photos can be opened in an enlarged native dialog using touch, Enter or Space; closing the dialog returns keyboard focus to the selected photo.
+17. The enlarged gallery viewer includes previous/next photo controls, wraps at the ends, announces the current caption and position, and localizes navigation labels.
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
