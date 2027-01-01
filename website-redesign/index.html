@@ -524,6 +524,9 @@
         button.setAttribute("aria-pressed",String(khmer));
         button.dataset.language=lang;
         document.querySelector(".accessibility-tools").setAttribute("aria-label",khmer?"ការកំណត់ការបង្ហាញសម្រាប់ភាពងាយស្រួល":"Accessibility display settings");
+        document.querySelector(".gallery-viewer .actions").setAttribute("aria-label",khmer?"ការរុករករូបភាព":"Gallery photo navigation");
+        galleryPrevious.setAttribute("aria-label",khmer?"រូបមុន":"Previous photo");
+        galleryNext.setAttribute("aria-label",khmer?"រូបបន្ទាប់":"Next photo");
         smallerButton.setAttribute("aria-label",khmer?"បន្ថយទំហំអក្សរ":"Decrease text size");
         largerButton.setAttribute("aria-label",khmer?"បង្កើនទំហំអក្សរ":"Increase text size");
         contrastButton.setAttribute("aria-label",khmer?"ប្ដូរពណ៌កម្រិតច្បាស់":"Toggle high contrast");
