@@ -331,7 +331,11 @@
       <dialog class="gallery-viewer" id="galleryViewer" aria-labelledby="galleryViewerCaption">
         <button type="button" id="galleryViewerClose" data-en="Close enlarged photo" data-km="បិទរូបភាពពង្រីក">Close enlarged photo</button>
         <img id="galleryViewerImage" alt="Enlarged gallery photo">
-        <p id="galleryViewerCaption"></p>
+        <p id="galleryViewerCaption" aria-live="polite" aria-atomic="true"></p>
+        <div class="actions" role="group" aria-label="Gallery photo navigation">
+          <button class="button outline" type="button" id="galleryPrevious" data-en="Previous photo" data-km="រូបមុន">Previous photo</button>
+          <button class="button outline" type="button" id="galleryNext" data-en="Next photo" data-km="រូបបន្ទាប់">Next photo</button>
+        </div>
       </dialog>
 
     </section>
@@ -563,6 +567,12 @@
       const galleryViewerCaption=document.getElementById("galleryViewerCaption");
       const galleryViewerClose=document.getElementById("galleryViewerClose");
       let galleryReturnFocus=null;
+      const galleryPhotos=Array.from(document.querySelectorAll(".gallery-card img"));
+      let galleryPhotoIndex=0;
+      const galleryPrevious=document.getElementById("galleryPrevious");
+      const galleryNext=document.getElementById("galleryNext");
+      galleryPrevious.addEventListener("click",()=>showGalleryPhoto(galleryPhotoIndex-1));
+      galleryNext.addEventListener("click",()=>showGalleryPhoto(galleryPhotoIndex+1));
       document.querySelectorAll(".gallery-card img").forEach(img=>{
         img.setAttribute("role","button");
         img.setAttribute("tabindex","0");
@@ -578,12 +588,23 @@
       });
       function openGalleryPhoto(img){
         galleryReturnFocus=img;
-        galleryViewerImage.src=img.currentSrc||img.src;
-        galleryViewerImage.alt=img.alt;
-        galleryViewerCaption.textContent=img.closest("figure").querySelector("figcaption").textContent;
+        galleryPhotoIndex=galleryPhotos.indexOf(img);
+        showGalleryPhoto(galleryPhotoIndex);
         if(typeof galleryViewer.showModal==="function") galleryViewer.showModal();
         else window.open(galleryViewerImage.src,"_blank","noopener");
         galleryViewerClose.focus();
+      }
+      function showGalleryPhoto(index){
+        if(!galleryPhotos.length) return;
+        galleryPhotoIndex=(index+galleryPhotos.length)%galleryPhotos.length;
+        const img=galleryPhotos[galleryPhotoIndex];
+        galleryViewerImage.src=img.currentSrc||img.src;
+        galleryViewerImage.alt=img.alt;
+        galleryViewerCaption.textContent=img.closest("figure").querySelector("figcaption").textContent+" ("+(galleryPhotoIndex+1)+" of "+galleryPhotos.length+")";
+        galleryReturnFocus=img;
+        const khmer=document.documentElement.lang==="km";
+        galleryPrevious.setAttribute("aria-label",khmer?"រូបមុន":"Previous photo");
+        galleryNext.setAttribute("aria-label",khmer?"រូបបន្ទាប់":"Next photo");
       }
       function closeGalleryPhoto(){
         if(galleryViewer.open) galleryViewer.close();
