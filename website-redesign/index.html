@@ -512,6 +512,9 @@
         const khmer=lang==="km";
         document.documentElement.lang=khmer?"km":"en";
         translatable.forEach(el=>{el.textContent=khmer?el.dataset.km:el.dataset.en;el.setAttribute("lang",khmer?"km":"en");});
+        document.querySelectorAll(".gallery-card img").forEach(img=>{
+          img.setAttribute("aria-label",(khmer?"បើករូបភាពធំ៖ ":"Open enlarged photo: ")+img.alt);
+        });
         button.textContent=khmer?"English":"ខ្មែរ";
         button.setAttribute("aria-label",khmer?"Switch website language to English":"ប្ដូរភាសាគេហទំព័រទៅជាភាសាខ្មែរ");
         button.setAttribute("aria-pressed",String(khmer));
