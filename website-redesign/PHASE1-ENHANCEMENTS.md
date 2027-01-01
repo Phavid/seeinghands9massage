@@ -11,7 +11,7 @@ Branch: `website/redesign-2027`
 - Preserved the existing PWA install guidance, service worker registration, reduced-motion support, service details, prices, business hours and contact details.
 
 ## Photo enhancement — source preservation requirements
-The original photographs are present in the repository's historical `main` branch under `images/`. A contact sheet has been inspected to identify the shop and massage-session photographs. The gallery section is intentionally a preparation notice until enhanced copies are ready.
+The original photographs are present in the repository's historical `main` branch under `images/`. A contact sheet has been inspected to identify the shop and massage-session photographs. The live gallery uses eight original photos directly from the repository's existing `images/` folder, with descriptive alt text, bilingual captions, responsive layout and lazy loading. No original file is overwritten. Natural-looking retouched copies are still pending and should be added only after downloading and checking the full-resolution originals.
 
 When producing enhanced copies:
 1. Keep every original file unchanged and preserve it in a separate original-photo location.
@@ -25,7 +25,7 @@ When producing enhanced copies:
 9. Prefer a simple responsive gallery with no inaccessible carousel or modal lightbox.
 
 ## Not yet completed or verified
-- Enhanced photo files and live gallery markup.
+- The responsive photo gallery now displays eight original shop/practitioner photographs from the preserved repository image folder. The originals are not modified. Retouched derivative files have not yet been created.
 - Actual browser rendering and hands-on TalkBack testing.
 - Real WhatsApp handoff testing on Android.
 - PWA installation and offline testing on devices.
