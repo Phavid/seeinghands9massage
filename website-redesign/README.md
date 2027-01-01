@@ -24,7 +24,7 @@ The redesign includes a web app manifest, a scalable app icon, an install button
 
 - Android Chrome and supported desktop browsers can offer an install prompt.
 - iPhone and iPad users can use Safari's Share menu and choose Add to Home Screen.
-- The service worker caches the homepage shell and logo for a basic offline opening experience after the first successful visit.
+- The service worker precaches the homepage shell, logo, app icon, manifest and eight optimized gallery WebP images for a basic offline opening experience after a successful service-worker installation.
 - WhatsApp, Telegram, maps and other external links still need an internet connection.
 - Installation and offline behavior require HTTPS (GitHub Pages provides HTTPS).
 - Browser support and the final install experience must be tested on real devices before release.
