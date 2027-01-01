@@ -72,6 +72,18 @@
     .footer{background:var(--brown);color:#f8eee7;text-align:center;padding:2rem 1rem}
     .footer a{color:#ffdda2}
     .footer p{margin:.3rem}
+
+    .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;align-items:stretch;margin-top:1rem}
+    .story-panel{background:#f8f2e9;border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+    .faq-list{display:grid;gap:.75rem;margin-top:1rem}
+    .faq-list details{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1rem}
+    .faq-list summary{cursor:pointer;color:var(--brown);font-weight:800}
+    .faq-list details p{margin:.65rem 0 0;color:var(--muted)}
+    .review-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+    .booking-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+    .booking-option{background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:1rem}
+    .booking-option p{margin:.3rem 0 .8rem;color:var(--muted)}
+    @media(max-width:760px){.story-grid,.booking-options{grid-template-columns:1fr}}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:760px){.hero{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.nav-inner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.nav-inner a{white-space:nowrap}.service-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -122,10 +134,14 @@
   <nav aria-label="Main navigation">
     <div class="nav-inner">
       <a href="#about" data-en="About" data-km="អំពីហាង">About</a>
+      <a href="#story" data-en="Our Story" data-km="រឿងរ៉ាវរបស់យើង">Our Story</a>
+      <a href="#gallery" data-en="Photo Gallery" data-km="វិចិត្រសាលរូបភាព">Photo Gallery</a>
       <a href="#japanese-massage" data-en="Japanese Massage Benefits" data-km="អត្ថប្រយោជន៍ម៉ាស្សាជប៉ុន">Japanese Massage Benefits</a>
       <a href="#services" data-en="Services & Prices" data-km="សេវាកម្ម និងតម្លៃ">Services & Prices</a>
       <a href="#hours" data-en="Opening Hours" data-km="ម៉ោងបើក">Opening Hours</a>
       <a href="#booking" data-en="Book / Contact" data-km="កក់ និងទំនាក់ទំនង">Book / Contact</a>
+      <a href="#faq" data-en="FAQ" data-km="សំណួរញឹកញាប់">FAQ</a>
+      <a href="#reviews" data-en="Reviews" data-km="មតិយោបល់">Reviews</a>
       <a href="#location" data-en="Find Us" data-km="ទីតាំងហាង">Find Us</a>
     </div>
   </nav>
@@ -155,6 +171,29 @@
       <p class="section-intro" data-en="Seeing Hands 9 is a locally based massage shop in Kampot. We are proud to provide meaningful work for blind and visually impaired massage practitioners and a comfortable experience for every guest." data-km="Seeing Hands 9 ជាហាងម៉ាស្សាក្នុងខេត្តកំពត។ យើងមានមោទនភាពក្នុងការផ្ដល់ឱកាសការងារដ៏មានតម្លៃដល់អ្នកម៉ាស្សាពិការភ្នែក និងមានពិការភាពគំហើញ ព្រមទាំងផ្ដល់បទពិសោធន៍សម្រាកប្រកបដោយផាសុកភាពដល់ភ្ញៀវគ្រប់រូប។">Seeing Hands 9 is a locally based massage shop in Kampot. We are proud to provide meaningful work for blind and visually impaired massage practitioners and a comfortable experience for every guest.</p>
       <p class="note" data-en="Our massage services are intended for relaxation and general wellbeing and are not a substitute for medical care." data-km="សេវាម៉ាស្សារបស់យើងមានគោលបំណងជួយសម្រាក និងសុខុមាលភាពទូទៅ មិនមែនជំនួសការព្យាបាលវេជ្ជសាស្ត្រទេ។">Our massage services are intended for relaxation and general wellbeing and are not a substitute for medical care.</p>
 
+    </section>
+
+
+    <section class="section" id="story">
+      <span class="eyebrow" data-en="Our story" data-km="រឿងរ៉ាវរបស់យើង">Our story</span>
+      <h2 data-en="A welcoming place, shaped by skill and care" data-km="កន្លែងទទួលភ្ញៀវដោយភាពកក់ក្ដៅ បង្កើតឡើងដោយជំនាញ និងការយកចិត្តទុកដាក់">A welcoming place, shaped by skill and care</h2>
+      <div class="story-grid">
+        <div class="story-panel">
+          <h3 data-en="Skilled hands. Warm welcome." data-km="ជំនាញនៅចុងម្រាមដៃ និងការស្វាគមន៍យ៉ាងកក់ក្ដៅ">Skilled hands. Warm welcome.</h3>
+          <p data-en="Seeing Hands 9 Massage By Blind is proud to be part of the Kampot community. Our blind and visually impaired practitioners bring training, concentration and care to every session. We welcome local residents and visitors to enjoy a respectful, comfortable massage experience." data-km="Seeing Hands 9 Massage By Blind មានមោទនភាពដែលជាផ្នែកមួយនៃសហគមន៍ខេត្តកំពត។ អ្នកម៉ាស្សាពិការភ្នែក និងមានពិការភាពគំហើញរបស់យើង នាំមកនូវការបណ្ដុះបណ្ដាល ការផ្ដោតអារម្មណ៍ និងការយកចិត្តទុកដាក់ក្នុងគ្រប់វគ្គម៉ាស្សា។ យើងស្វាគមន៍ប្រជាពលរដ្ឋក្នុងតំបន់ និងភ្ញៀវទេសចរ ឱ្យមកទទួលបទពិសោធន៍ម៉ាស្សាប្រកបដោយការគោរព និងផាសុកភាព។">Seeing Hands 9 Massage By Blind is proud to be part of the Kampot community. Our blind and visually impaired practitioners bring training, concentration and care to every session. We welcome local residents and visitors to enjoy a respectful, comfortable massage experience.</p>
+        </div>
+        <div class="story-panel">
+          <h3 data-en="Your comfort comes first" data-km="ផាសុកភាពរបស់អ្នកជាអាទិភាព">Your comfort comes first</h3>
+          <p data-en="Before the session, let us know your preferred pressure and any areas you would like us to avoid. You can ask questions, request an adjustment or stop the session at any time." data-km="មុនពេលចាប់ផ្ដើម សូមប្រាប់យើងអំពីកម្លាំងសង្កត់ដែលអ្នកចូលចិត្ត និងតំបន់ដែលអ្នកចង់ឱ្យជៀសវាង។ អ្នកអាចសួរសំណួរ ស្នើសុំកែសម្រួល ឬបញ្ឈប់ការម៉ាស្សានៅពេលណាក៏បាន។">Before the session, let us know your preferred pressure and any areas you would like us to avoid. You can ask questions, request an adjustment or stop the session at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <span class="eyebrow" data-en="Inside Seeing Hands 9" data-km="ទិដ្ឋភាពខាងក្នុង Seeing Hands 9">Inside Seeing Hands 9</span>
+      <h2 data-en="Our shop and massage sessions" data-km="ហាងរបស់យើង និងទិដ្ឋភាពពេលម៉ាស្សា">Our shop and massage sessions</h2>
+      <p class="section-intro" data-en="We are preparing a photo gallery using the original shop and practitioner photographs. Original files will be preserved separately; only carefully enhanced copies will be displayed here." data-km="យើងកំពុងរៀបចំវិចិត្រសាលរូបភាព ដោយប្រើរូបថតដើមរបស់ហាង និងអ្នកម៉ាស្សា។ ឯកសាររូបដើមនឹងត្រូវរក្សាទុកដាច់ដោយឡែក ហើយបង្ហាញតែច្បាប់ចម្លងដែលបានកែលម្អយ៉ាងប្រុងប្រយ័ត្នប៉ុណ្ណោះ។">We are preparing a photo gallery using the original shop and practitioner photographs. Original files will be preserved separately; only carefully enhanced copies will be displayed here.</p>
+      <p class="note" data-en="The gallery will be added after each original image has been checked and its enhanced version compared with the source, so no AI-generated replacement is mistaken for a real shop photograph." data-km="វិចិត្រសាលនឹងត្រូវបន្ថែម បន្ទាប់ពីពិនិត្យរូបដើមនីមួយៗ និងប្រៀបធៀបជាមួយរូបដែលបានកែលម្អ ដើម្បីកុំឱ្យរូប AI បង្កើតថ្មីត្រូវបានយល់ច្រឡំថាជារូបថតពិតរបស់ហាង។">The gallery will be added after each original image has been checked and its enhanced version compared with the source, so no AI-generated replacement is mistaken for a real shop photograph.</p>
     </section>
 
     <section class="section" id="japanese-massage" aria-labelledby="japanese-massage-title">
@@ -210,6 +249,19 @@
       <span class="eyebrow" data-en="We are happy to hear from you" data-km="យើងរីករាយក្នុងការទទួលការទាក់ទងពីអ្នក">We are happy to hear from you</span>
       <h2 data-en="Contact and booking" data-km="ទំនាក់ទំនង និងការកក់">Contact and booking</h2>
       <p class="section-intro" data-en="For a booking, please send us your preferred service, date, and time. We will reply to confirm the appointment." data-km="ដើម្បីកក់ សូមផ្ញើឈ្មោះសេវាកម្ម កាលបរិច្ឆេទ និងម៉ោងដែលអ្នកចង់មក។ យើងនឹងឆ្លើយតបដើម្បីបញ្ជាក់ការណាត់ជួប។">For a booking, please send us your preferred service, date, and time. We will reply to confirm the appointment.</p>
+
+      <div class="booking-options">
+        <div class="booking-option">
+          <h3 data-en="Japanese Style Massage" data-km="ម៉ាស្សាបែបជប៉ុន">Japanese Style Massage</h3>
+          <p data-en="USD $7.50 per hour" data-km="៧.៥០ ដុល្លារក្នុងមួយម៉ោង">USD $7.50 per hour</p>
+          <a class="button primary" href="https://wa.me/85560991299?text=Hello%20Seeing%20Hands%209%2C%20I%20would%20like%20to%20book%20a%20Japanese%20Style%20Massage.%20My%20preferred%20date%20and%20time%20are%3A%20" data-en="Book Japanese Massage" data-km="កក់ម៉ាស្សាបែបជប៉ុន">Book Japanese Massage</a>
+        </div>
+        <div class="booking-option">
+          <h3 data-en="Foot Massage" data-km="ម៉ាស្សាជើង">Foot Massage</h3>
+          <p data-en="USD $10.00 per hour" data-km="១០ ដុល្លារក្នុងមួយម៉ោង">USD $10.00 per hour</p>
+          <a class="button primary" href="https://wa.me/85560991299?text=Hello%20Seeing%20Hands%209%2C%20I%20would%20like%20to%20book%20a%20Foot%20Massage.%20My%20preferred%20date%20and%20time%20are%3A%20" data-en="Book Foot Massage" data-km="កក់ម៉ាស្សាជើង">Book Foot Massage</a>
+        </div>
+      </div>
       <div class="contact-grid">
         <div class="contact-card">
           <h3>WhatsApp</h3>
@@ -249,6 +301,28 @@
         <a class="button outline" href="https://www.tripadvisor.com/Attraction_Review-g608455-d33144770-Reviews-Seeing_Hands_9_Massage_By_Blind-Kampot_Kampot_Province.html" target="_blank" rel="noopener noreferrer">Tripadvisor</a>
       </div>
     </section>
+
+    <section class="section" id="faq">
+      <span class="eyebrow" data-en="Helpful information" data-km="ព័ត៌មានមានប្រយោជន៍">Helpful information</span>
+      <h2 data-en="Frequently asked questions" data-km="សំណួរដែលសួរញឹកញាប់">Frequently asked questions</h2>
+      <div class="faq-list">
+        <details><summary data-en="What massage services do you offer?" data-km="តើហាងមានសេវាម៉ាស្សាអ្វីខ្លះ?">What massage services do you offer?</summary><p data-en="We offer Japanese Style Massage for USD $7.50 per hour and Foot Massage for USD $10.00 per hour." data-km="យើងមានម៉ាស្សាបែបជប៉ុន តម្លៃ ៧.៥០ ដុល្លារក្នុងមួយម៉ោង និងម៉ាស្សាជើង តម្លៃ ១០ ដុល្លារក្នុងមួយម៉ោង។">We offer Japanese Style Massage for USD $7.50 per hour and Foot Massage for USD $10.00 per hour.</p></details>
+        <details><summary data-en="Do I need to book before visiting?" data-km="តើខ្ញុំត្រូវកក់មុនពេលមកទេ?">Do I need to book before visiting?</summary><p data-en="Booking by WhatsApp or Telegram is recommended. Please send your preferred service, date and time so we can confirm availability." data-km="យើងណែនាំឱ្យកក់តាម WhatsApp ឬ Telegram។ សូមផ្ញើសេវាកម្ម កាលបរិច្ឆេទ និងម៉ោងដែលអ្នកចង់មក ដើម្បីឱ្យយើងបញ្ជាក់ភាពទំនេរ។">Booking by WhatsApp or Telegram is recommended. Please send your preferred service, date and time so we can confirm availability.</p></details>
+        <details><summary data-en="What are your opening hours?" data-km="តើហាងបើកម៉ោងណាខ្លះ?">What are your opening hours?</summary><p data-en="We are open every day from 6:00 AM to 11:00 PM." data-km="យើងបើករាល់ថ្ងៃ ចាប់ពីម៉ោង ៦ ព្រឹក ដល់ម៉ោង ១១ យប់។">We are open every day from 6:00 AM to 11:00 PM.</p></details>
+        <details><summary data-en="Who provides the massage?" data-km="តើនរណាជាអ្នកផ្ដល់សេវាម៉ាស្សា?">Who provides the massage?</summary><p data-en="Our massage practitioners are blind or visually impaired and have received massage training." data-km="អ្នកម៉ាស្សារបស់យើងជាជនពិការភ្នែក ឬមានពិការភាពគំហើញ ដែលបានទទួលការបណ្ដុះបណ្ដាលផ្នែកម៉ាស្សា។">Our massage practitioners are blind or visually impaired and have received massage training.</p></details>
+        <details><summary data-en="Can I ask for lighter pressure or stop?" data-km="តើខ្ញុំអាចស្នើសុំឱ្យសង្កត់ស្រាល ឬបញ្ឈប់បានទេ?">Can I ask for lighter pressure or stop?</summary><p data-en="Yes. Please tell your practitioner what feels comfortable. You may request a change or stop at any time." data-km="បាន។ សូមប្រាប់អ្នកម៉ាស្សាថាកម្លាំងសង្កត់កម្រិតណាដែលអ្នកស្រួល។ អ្នកអាចស្នើសុំកែសម្រួល ឬបញ្ឈប់នៅពេលណាក៏បាន។">Yes. Please tell your practitioner what feels comfortable. You may request a change or stop at any time.</p></details>
+      </div>
+    </section>
+    <section class="section" id="reviews">
+      <span class="eyebrow" data-en="Guest feedback" data-km="មតិយោបល់ពីភ្ញៀវ">Guest feedback</span>
+      <h2 data-en="Read guest reviews" data-km="អានមតិយោបល់ពីភ្ញៀវ">Read guest reviews</h2>
+      <p class="section-intro" data-en="We want visitors to read genuine feedback on the platforms where guests have posted it. We do not publish invented testimonials." data-km="យើងចង់ឱ្យភ្ញៀវអានមតិយោបល់ពិត នៅលើវេទិកាដែលភ្ញៀវបានសរសេរផ្ទាល់។ យើងមិនបង្ហោះសក្ខីកម្មក្លែងក្លាយទេ។">We want visitors to read genuine feedback on the platforms where guests have posted it. We do not publish invented testimonials.</p>
+      <div class="review-links">
+        <a class="button secondary" href="https://www.tripadvisor.com/Attraction_Review-g608455-d33144770-Reviews-Seeing_Hands_9_Massage_By_Blind-Kampot_Kampot_Province.html" target="_blank" rel="noopener noreferrer" data-en="Read reviews on Tripadvisor" data-km="អានមតិយោបល់នៅ Tripadvisor">Read reviews on Tripadvisor</a>
+        <a class="button outline" href="https://www.facebook.com/seeinghands9" target="_blank" rel="noopener noreferrer" data-en="Visit our Facebook page" data-km="ចូលមើលទំព័រ Facebook របស់យើង">Visit our Facebook page</a>
+      </div>
+    </section>
+
   </main>
   <footer class="footer">
     <p><strong>Seeing Hands 9 Massage By Blind</strong></p>
