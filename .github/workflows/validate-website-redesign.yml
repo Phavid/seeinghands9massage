@@ -82,7 +82,44 @@ jobs:
           if audit.images_without_alt: raise SystemExit(f"Images missing alt: {audit.images_without_alt}")
           if missing_assets: raise SystemExit(f"Missing local assets: {missing_assets}")
           if len(audit.gallery_webp) != 8: raise SystemExit(f"Expected 8 WebP gallery images, found {len(audit.gallery_webp)}")
-          print(f"PASS: {len(audit.ids)} IDs, {audit.img_count} images with alt text, {len(audit.gallery_webp)} WebP gallery images, {len(audit.local_refs)} local references.")
+
+          # Check social-preview metadata and language-aware text switching.
+          required_metadata = (
+              '<link rel="canonical"',
+              'property="og:image"',
+              'name="twitter:card"',
+              'name="twitter:image"',
+          )
+          for item in required_metadata:
+              if item not in source:
+                  raise SystemExit(f"Missing required metadata: {item}")
+          if 'el.setAttribute("lang",khmer?"km":"en")' not in source:
+              raise SystemExit("Translated elements must receive their active language for screen readers.")
+
+          # Check external links for safe new-tab behavior and supported URI schemes.
+          class LinkAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.bad_links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag != "a":
+                      return
+                  a = dict(attrs)
+                  href = a.get("href", "")
+                  if not href:
+                      self.bad_links.append("(anchor without href)")
+                      return
+                  if href.startswith(("https://", "http://")) and a.get("target") == "_blank":
+                      rel = set(a.get("rel", "").lower().split())
+                      if not {"noopener", "noreferrer"}.issubset(rel):
+                          self.bad_links.append(href + " (new tab missing noopener/noreferrer)")
+                  if href.startswith("http://"):
+                      self.bad_links.append(href + " (use HTTPS)")
+          link_audit = LinkAudit()
+          link_audit.feed(source)
+          if link_audit.bad_links:
+              raise SystemExit(f"Link safety/HTTPS issues: {link_audit.bad_links}")
+          print(f"PASS: {len(audit.ids)} IDs, {audit.img_count} images with alt text, {len(audit.gallery_webp)} WebP gallery images, {len(audit.local_refs)} local references, metadata and link checks.")
           PY
 
       - name: Validate service-worker app-shell assets
