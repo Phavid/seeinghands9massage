@@ -15,6 +15,13 @@
   <meta property="og:title" content="Seeing Hands 9 Massage By Blind | Kampot, Cambodia">
   <meta property="og:description" content="Japanese Style Massage inspired by Shiatsu and Anma, and Foot Massage in Kampot, Cambodia. Contact Seeing Hands 9 to book.">
   <meta property="og:url" content="https://phavid.github.io/seeinghands9massage/">
+  <meta property="og:image" content="https://phavid.github.io/seeinghands9massage/logo.png">
+  <meta property="og:image:alt" content="Seeing Hands 9 Massage By Blind official logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Seeing Hands 9 Massage By Blind | Kampot, Cambodia">
+  <meta name="twitter:description" content="Japanese Style Massage inspired by Shiatsu and Anma, and Foot Massage in Kampot, Cambodia. Contact Seeing Hands 9 to book.">
+  <meta name="twitter:image" content="https://phavid.github.io/seeinghands9massage/logo.png">
+  <meta name="twitter:image:alt" content="Seeing Hands 9 Massage By Blind official logo">
   <title>Seeing Hands 9 Massage By Blind | Kampot, Cambodia</title>
   <link rel="canonical" href="https://phavid.github.io/seeinghands9massage/">
   <style>
@@ -380,7 +387,7 @@
       function setLanguage(lang){
         const khmer=lang==="km";
         document.documentElement.lang=khmer?"km":"en";
-        translatable.forEach(el=>{el.textContent=khmer?el.dataset.km:el.dataset.en;});
+        translatable.forEach(el=>{el.textContent=khmer?el.dataset.km:el.dataset.en;el.setAttribute("lang",khmer?"km":"en");});
         button.textContent=khmer?"English":"ខ្មែរ";
         button.setAttribute("aria-label",khmer?"Switch website language to English":"ប្ដូរភាសាគេហទំព័រទៅជាភាសាខ្មែរ");
         button.setAttribute("aria-pressed",String(khmer));
