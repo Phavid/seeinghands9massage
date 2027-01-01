@@ -26,7 +26,7 @@
     a:focus-visible,button:focus-visible{outline:3px solid #075fbd;outline-offset:4px}
     .skip{position:absolute;left:1rem;top:-5rem;z-index:20;background:#fff;color:#111;padding:.7rem 1rem;border-radius:.5rem}
     .skip:focus{top:1rem}
-    .topbar{background:var(--brown);color:#fff;padding:.65rem max(1rem,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.9rem}
+    .topbar{background:var(--brown);color:#fff;padding:.65rem max(1rem,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;font-size:.9rem}
     .topbar a{color:#ffe1a8}
     .language{border:1px solid #e5c58c;background:transparent;color:#fff;border-radius:999px;padding:.5rem .85rem;font:inherit;font-weight:700;cursor:pointer}
     .install-help{max-width:1120px;margin:.6rem auto;padding:0 1rem;color:var(--brown)}
@@ -106,7 +106,7 @@
   <div class="topbar">
     <span data-en="Kampot, Cambodia · Open daily 6:00 AM–11:00 PM" data-km="កំពត ប្រទេសកម្ពុជា · បើករាល់ថ្ងៃ ម៉ោង ៦ ព្រឹក ដល់ ១១ យប់">Kampot, Cambodia · Open daily 6:00 AM–11:00 PM</span>
     <button class="language" id="languageToggle" type="button" aria-label="Switch website language to Khmer" aria-pressed="false">ខ្មែរ</button>
-    <button class="language" id="installAppButton" type="button" data-en="Install website" data-km="ដំឡើងគេហទំព័រ">Install website</button>
+    <button class="language" id="installAppButton" type="button" aria-controls="installHelp" data-en="Install website" data-km="ដំឡើងគេហទំព័រ">Install website</button>
     <span id="languageStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
   <details class="install-help" id="installHelp">
