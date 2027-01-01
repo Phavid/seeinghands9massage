@@ -140,6 +140,23 @@ jobs:
           if 'bookingDuration.value==="2 hours"?"21:00":"22:00"' not in source:
               raise SystemExit("Booking start-time limits do not match shop closing time.")
 
+          # Accessibility display controls must be labelled, keyboard-operable native buttons.
+          accessibility_checks = (
+              'id="textSmaller" type="button"',
+              'id="textLarger" type="button"',
+              'id="contrastToggle" type="button" aria-pressed="false"',
+              'aria-label="Decrease text size"',
+              'aria-label="Increase text size"',
+              'aria-label="Enable high contrast"',
+              'classList.toggle("large-text"',
+              'classList.toggle("high-contrast"',
+              'contrastButton.setAttribute("aria-pressed",String(enabled))',
+              'Accessibility display settings',
+          )
+          for item in accessibility_checks:
+              if item not in source:
+                  raise SystemExit(f"Missing accessibility display control requirement: {item}")
+
           # Check external links for safe new-tab behavior and supported URI schemes.
           class LinkAudit(HTMLParser):
               def __init__(self):
