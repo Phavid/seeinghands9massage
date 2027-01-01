@@ -28,7 +28,10 @@
     .skip:focus{top:1rem}
     .topbar{background:var(--brown);color:#fff;padding:.65rem max(1rem,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.9rem}
     .topbar a{color:#ffe1a8}
-    .language{border:1px solid #e5c58c;background:transparent;color:#fff;border-radius:999px;padding:.5rem .85rem;font:inherit;font-weight:700;cursor:pointer}\n    .install-help{max-width:1120px;margin:.6rem auto;padding:0 1rem;color:var(--brown)}\n    .install-help summary{cursor:pointer;font-weight:700}\n    .install-help p{margin:.35rem 0}
+    .language{border:1px solid #e5c58c;background:transparent;color:#fff;border-radius:999px;padding:.5rem .85rem;font:inherit;font-weight:700;cursor:pointer}
+    .install-help{max-width:1120px;margin:.6rem auto;padding:0 1rem;color:var(--brown)}
+    .install-help summary{cursor:pointer;font-weight:700}
+    .install-help p{margin:.35rem 0}
     header{background:linear-gradient(135deg,#33231f,#604237);color:#fff;padding:3rem 1.25rem 3.5rem;text-align:center;border-bottom:5px solid var(--gold)}
     .brand{width:112px;height:112px;object-fit:contain;background:#fff;border:3px solid var(--gold);border-radius:50%;padding:.25rem;margin:0 auto 1.2rem;display:block}
     h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.13;max-width:900px;margin:0 auto;color:#ffe0a1}
@@ -102,9 +105,14 @@
   <a class="skip" href="#main" data-en="Skip to main content" data-km="រំលងទៅមាតិកាសំខាន់">Skip to main content</a>
   <div class="topbar">
     <span data-en="Kampot, Cambodia · Open daily 6:00 AM–11:00 PM" data-km="កំពត ប្រទេសកម្ពុជា · បើករាល់ថ្ងៃ ម៉ោង ៦ ព្រឹក ដល់ ១១ យប់">Kampot, Cambodia · Open daily 6:00 AM–11:00 PM</span>
-    <button class="language" id="languageToggle" type="button" aria-label="Switch website language to Khmer" aria-pressed="false">ខ្មែរ</button>\n    <button class="language" id="installAppButton" type="button" data-en="Install website" data-km="ដំឡើងគេហទំព័រ">Install website</button>
+    <button class="language" id="languageToggle" type="button" aria-label="Switch website language to Khmer" aria-pressed="false">ខ្មែរ</button>
+    <button class="language" id="installAppButton" type="button" data-en="Install website" data-km="ដំឡើងគេហទំព័រ">Install website</button>
     <span id="languageStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
+  <details class="install-help" id="installHelp">
+    <summary data-en="How to install this website" data-km="របៀបដំឡើងគេហទំព័រនេះ">How to install this website</summary>
+    <p data-en="Android (Chrome): use the Install website button when offered, or open the browser menu and choose Install app or Add to Home screen. iPhone/iPad (Safari): tap Share, then Add to Home Screen. Desktop (Chrome or Edge): select the install icon in the address bar, or open the browser menu and choose Install Seeing Hands 9. Menu wording can vary by browser." data-km="Android (Chrome)៖ ចុចប៊ូតុង ដំឡើងគេហទំព័រ ប្រសិនបើ Browser ផ្ដល់ជម្រើស ឬបើកម៉ឺនុយ Browser ហើយជ្រើស Install app ឬ Add to Home screen។ iPhone/iPad (Safari)៖ ចុច Share បន្ទាប់មកជ្រើស Add to Home Screen។ កុំព្យូទ័រ (Chrome ឬ Edge)៖ ចុចរូបសញ្ញាដំឡើងនៅជិតរបារអាសយដ្ឋាន ឬបើកម៉ឺនុយ Browser ហើយជ្រើស Install Seeing Hands 9។ ពាក្យក្នុងម៉ឺនុយអាចខុសគ្នាតាម Browser។">Android (Chrome): use the Install website button when offered, or open the browser menu and choose Install app or Add to Home screen. iPhone/iPad (Safari): tap Share, then Add to Home Screen. Desktop (Chrome or Edge): select the install icon in the address bar, or open the browser menu and choose Install Seeing Hands 9. Menu wording can vary by browser.</p>
+  </details>
   <header>
     <img class="brand" src="logo.png" alt="Seeing Hands 9 Massage By Blind official logo">
     <h1>Seeing Hands 9 Massage By Blind</h1>
