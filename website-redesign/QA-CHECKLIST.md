@@ -27,6 +27,11 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Language change is announced through a polite live region for screen-reader users.
 - [x] Reduced-motion preference is respected.
 - [x] PWA install button has a text label and announces outcomes through the screen-reader status region.
+- [x] Added a bilingual booking request form with programmatically associated labels and native required-field validation.
+- [x] Booking form creates a WhatsApp message using the selected service, date, time, duration and optional note.
+- [x] Booking form announces the WhatsApp handoff and states that booking details are not stored on the website.
+- [x] Booking date cannot be earlier than the visitor's local current date; start-time limits respect the shop's closing time and selected duration.
+- [ ] Test booking form with TalkBack in Khmer and English and verify WhatsApp message content on Android.
 - [x] Browser-specific installation instructions are available for Android, iOS/iPadOS and desktop.
 - [x] Service worker registration is restricted to secure contexts.
 - [ ] Test Android Chrome install prompt and home-screen launch.
