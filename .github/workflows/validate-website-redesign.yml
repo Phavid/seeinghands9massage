@@ -157,6 +157,22 @@ jobs:
               if item not in source:
                   raise SystemExit(f"Missing accessibility display control requirement: {item}")
 
+          # Gallery images must be keyboard-operable and open a labelled native dialog.
+          gallery_checks = (
+              '<dialog class="gallery-viewer" id="galleryViewer" aria-labelledby="galleryViewerCaption">',
+              'img.setAttribute("role","button")',
+              'img.setAttribute("tabindex","0")',
+              'img.setAttribute("aria-haspopup","dialog")',
+              'event.key==="Enter" || event.key===" "',
+              'galleryViewer.showModal()',
+              'galleryViewer.addEventListener("close"',
+              'galleryReturnFocus.focus()',
+              'document.querySelectorAll(".gallery-card img").forEach(img=>{',
+          )
+          for item in gallery_checks:
+              if item not in source:
+                  raise SystemExit(f"Missing accessible gallery viewer requirement: {item}")
+
           # Check external links for safe new-tab behavior and supported URI schemes.
           class LinkAudit(HTMLParser):
               def __init__(self):
