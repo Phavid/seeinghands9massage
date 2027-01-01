@@ -504,6 +504,10 @@
         button.setAttribute("aria-label",khmer?"Switch website language to English":"ប្ដូរភាសាគេហទំព័រទៅជាភាសាខ្មែរ");
         button.setAttribute("aria-pressed",String(khmer));
         button.dataset.language=lang;
+        document.querySelector(".accessibility-tools").setAttribute("aria-label",khmer?"ការកំណត់ការបង្ហាញសម្រាប់ភាពងាយស្រួល":"Accessibility display settings");
+        smallerButton.setAttribute("aria-label",khmer?"បន្ថយទំហំអក្សរ":"Decrease text size");
+        largerButton.setAttribute("aria-label",khmer?"បង្កើនទំហំអក្សរ":"Increase text size");
+        contrastButton.setAttribute("aria-label",khmer?"ប្ដូរពណ៌កម្រិតច្បាស់":"Toggle high contrast");
         document.getElementById("languageStatus").textContent=khmer?"ភាសាគេហទំព័របានប្ដូរទៅជាភាសាខ្មែរ":"Website language changed to English";
       }
       button.addEventListener("click",()=>setLanguage(button.dataset.language==="km"?"en":"km"));
