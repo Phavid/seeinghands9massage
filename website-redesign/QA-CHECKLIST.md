@@ -48,10 +48,14 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 
 ## Media
 
+- [x] Reviewed the generated repository photo contact sheet and selected eight original photos for the current gallery.
+- [ ] Download and inspect the full-resolution originals; create restrained derivative copies only after side-by-side review.
+- [ ] Move approved gallery assets to the development branch and update the gallery only after visual quality checks.
+- [ ] Verify image loading and caching behavior in a browser and on a mobile device.
 - [x] Existing official logo is reused without editing the original asset.
-- [ ] Compare the three historical ZIP archives internally.
-- [ ] Inspect each of the 12 repository JPG photos before choosing gallery order and writing meaningful alt text.
-- [ ] Confirm the logo and all gallery images render on the preview page.
+- [x] Compare the three historical ZIP archives internally.
+- [ ] Inspect each selected repository JPG at full resolution before finalizing gallery order and alt text. (A contact sheet was reviewed; full-resolution visual review is still pending.)
+- [ ] Confirm the logo and all gallery images render on the preview page. (Static source references were checked; browser rendering is not yet verified.)
 
 ## Technical and SEO
 
