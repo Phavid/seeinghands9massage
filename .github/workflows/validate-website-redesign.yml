@@ -160,6 +160,9 @@ jobs:
           # Gallery images must be keyboard-operable and open a labelled native dialog.
           gallery_checks = (
               '<dialog class="gallery-viewer" id="galleryViewer" aria-labelledby="galleryViewerCaption">',
+              '.gallery-viewer{width:min(94vw,1000px)',
+              '.gallery-viewer{width:min(94vw,1000px);max-width:1000px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain',
+              '.gallery-viewer .actions button{display:inline-flex;min-height:46px',
               'img.setAttribute("role","button")',
               'img.setAttribute("tabindex","0")',
               'img.setAttribute("aria-haspopup","dialog")',
