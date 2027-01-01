@@ -1,0 +1,120 @@
+name: Validate website redesign source
+
+on:
+  push:
+    branches:
+      - website/redesign-2027
+    paths:
+      - "website-redesign/**"
+      - ".github/workflows/validate-website-redesign.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: website/redesign-2027
+
+      - name: Validate manifest JSON
+        run: python -m json.tool website-redesign/manifest.webmanifest > /dev/null
+
+      - name: Validate HTML structure, IDs, anchors, image alternatives and local assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          import re
+
+          root = Path("website-redesign")
+          html_path = root / "index.html"
+          source = html_path.read_text(encoding="utf-8")
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = []
+                  self.anchors = []
+                  self.local_refs = []
+                  self.images_without_alt = []
+                  self.img_count = 0
+                  self.gallery_webp = []
+                  self.in_gallery = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if a.get("id"):
+                      self.ids.append(a["id"])
+                  if tag == "a" and a.get("href", "").startswith("#"):
+                      self.anchors.append(a["href"][1:])
+                  if tag == "img":
+                      self.img_count += 1
+                      if "alt" not in a or not a["alt"].strip():
+                          self.images_without_alt.append(a.get("src", "(missing src)"))
+                      src = a.get("src", "")
+                      if src.endswith(".webp"):
+                          self.gallery_webp.append(src)
+                  for key in ("src", "href"):
+                      value = a.get(key, "")
+                      if not value or value.startswith(("#", "https://", "http://", "mailto:", "tel:", "data:", "javascript:")):
+                          continue
+                      if tag == "link" and key == "href" and value.startswith("manifest"):
+                          self.local_refs.append(value.split("?")[0])
+                      elif key == "src" or (tag == "link" and key == "href"):
+                          self.local_refs.append(value.split("?")[0])
+
+          audit = Audit()
+          audit.feed(source)
+          duplicates = sorted({x for x in audit.ids if audit.ids.count(x) > 1})
+          missing_anchors = sorted({x for x in audit.anchors if x not in audit.ids})
+          missing_assets = []
+          for ref in audit.local_refs:
+              path = (root / unquote(ref)).resolve()
+              if not path.is_file():
+                  missing_assets.append(ref)
+          if duplicates: raise SystemExit(f"Duplicate IDs: {duplicates}")
+          if missing_anchors: raise SystemExit(f"Missing anchor targets: {missing_anchors}")
+          if audit.images_without_alt: raise SystemExit(f"Images missing alt: {audit.images_without_alt}")
+          if missing_assets: raise SystemExit(f"Missing local assets: {missing_assets}")
+          if len(audit.gallery_webp) != 8: raise SystemExit(f"Expected 8 WebP gallery images, found {len(audit.gallery_webp)}")
+          print(f"PASS: {len(audit.ids)} IDs, {audit.img_count} images with alt text, {len(audit.gallery_webp)} WebP gallery images, {len(audit.local_refs)} local references.")
+          PY
+
+      - name: Validate service-worker app-shell assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("website-redesign")
+          sw = (root / "sw.js").read_text(encoding="utf-8")
+          if 'const CACHE_NAME = "seeinghands9-pwa-v2";' not in sw:
+              raise SystemExit("Unexpected service-worker cache version")
+          block = sw.split("const APP_SHELL = [", 1)[1].split("];", 1)[0]
+          urls = re.findall(r'"(/seeinghands9massage/[^"]+)"', block)
+          missing = []
+          for url in urls:
+              relative = url.removeprefix("/seeinghands9massage/")
+              target = root / relative if relative else root / "index.html"
+              if not target.is_file():
+                  missing.append(url)
+          if missing: raise SystemExit(f"Missing app-shell cache assets: {missing}")
+          print(f"PASS: all {len(urls)} app-shell URLs exist.")
+          PY
+
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("website-redesign/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+          if not scripts: raise SystemExit("No inline application script found")
+          Path("/tmp/website-inline.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/website-inline.js
+          node --check website-redesign/sw.js
