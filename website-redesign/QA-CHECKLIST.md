@@ -47,6 +47,8 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [ ] Test booking form with TalkBack in Khmer and English and verify WhatsApp message content on Android.
 - [x] Browser-specific installation instructions are available for Android, iOS/iPadOS and desktop.
 - [x] Service worker registration is restricted to secure contexts.
+- [x] Fixed navigation caching so each successful page response is cached under its own request URL and cannot overwrite the offline homepage.
+- [x] Added a GitHub Actions regression check for the service-worker navigation cache behavior and v4 cache version.
 - [ ] Test Android Chrome install prompt and home-screen launch.
 - [ ] Test iOS Safari Add to Home Screen and icon appearance.
 - [ ] Test Chrome / Edge desktop installation and standalone launch.
@@ -106,7 +108,7 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Added sitemap.xml and robots.txt with a sitemap reference.
 - [x] Added both dedicated service pages to sitemap.xml.
 - [x] Added service-specific Schema.org Service data and canonical / social preview metadata to both service pages.
-- [x] Added both service pages to the PWA app-shell cache and advanced the cache version to v3.
+- [x] Added both service pages to the PWA app-shell cache and advanced the cache version to v4.
 - [ ] Verify both service pages render correctly on desktop and mobile browsers.
 - [x] Extended GitHub Actions validation to parse JSON-LD, verify both service prices, parse the XML sitemap and check robots.txt.
 - [x] Internal navigation targets exist and IDs are unique in the current static check.
