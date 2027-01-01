@@ -326,15 +326,32 @@ jobs:
           print(f"PASS: all {len(urls)} app-shell URLs exist.")
           PY
 
-      - name: Check inline JavaScript syntax
+      - name: Check inline JavaScript syntax on all pages
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
-          html = Path("website-redesign/index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
-          if not scripts: raise SystemExit("No inline application script found")
-          Path("/tmp/website-inline.js").write_text("\n".join(scripts), encoding="utf-8")
+          pages = [
+              Path("website-redesign/index.html"),
+              Path("website-redesign/japanese-style-massage.html"),
+              Path("website-redesign/foot-massage.html"),
+          ]
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              scripts = []
+              for match in re.finditer(r"<script([^>]*)>(.*?)</script>", html, flags=re.S | re.I):
+                  attributes, source = match.groups()
+                  if re.search(r'type=["\\']application/ld\\+json["\\']', attributes, flags=re.I):
+                      continue
+                  if source.strip():
+                      scripts.append(source)
+              if not scripts:
+                  raise SystemExit(f"No inline application script found in {page}")
+              output = Path("/tmp") / (page.stem + "-inline.js")
+              output.write_text("\n".join(scripts), encoding="utf-8")
+              print(f"Prepared JavaScript syntax check for {page}")
           PY
-          node --check /tmp/website-inline.js
+          node --check /tmp/index-inline.js
+          node --check /tmp/japanese-style-massage-inline.js
+          node --check /tmp/foot-massage-inline.js
           node --check website-redesign/sw.js
