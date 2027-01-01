@@ -8,6 +8,10 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Location is identified as Kampot, Cambodia.
 - [x] Japanese Style Massage is listed at USD $7.50 per hour.
 - [x] Foot Massage is listed at USD $10.00 per hour.
+- [x] Added a dedicated bilingual Japanese Style Massage page with Shiatsu / Anma explanation, confirmed price and booking link.
+- [x] Added a dedicated bilingual Foot Massage page with confirmed price and booking link.
+- [x] Homepage service cards and navigation link to both dedicated service pages.
+- [ ] Owner reviews and confirms the wording and actual techniques described on both service pages.
 - [x] Daily opening hours are shown as 6:00 AM–11:00 PM.
 - [x] Phone, WhatsApp, Telegram and Google Maps links are present.
 - [x] Unconfirmed head, oil, Khmer and Thai massage services are not advertised.
@@ -94,6 +98,10 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Added separate structured service offers for Japanese Style Massage (USD 7.50) and Foot Massage (USD 10.00).
 - [x] Added service area, Khmer/English languages, USD currency and known official social profile links to structured data.
 - [x] Added sitemap.xml and robots.txt with a sitemap reference.
+- [x] Added both dedicated service pages to sitemap.xml.
+- [x] Added service-specific Schema.org Service data and canonical / social preview metadata to both service pages.
+- [x] Added both service pages to the PWA app-shell cache and advanced the cache version to v3.
+- [ ] Verify both service pages render correctly on desktop and mobile browsers.
 - [x] Extended GitHub Actions validation to parse JSON-LD, verify both service prices, parse the XML sitemap and check robots.txt.
 - [x] Internal navigation targets exist and IDs are unique in the current static check.
 - [x] Post-WebP static source check: eight gallery images point to existing repository files and all eight are included in the service-worker precache.
