@@ -121,6 +121,9 @@
     .booking-field textarea{min-height:100px;resize:vertical}
     .booking-field input:focus-visible,.booking-field select:focus-visible,.booking-field textarea:focus-visible{outline:3px solid #075fbd;outline-offset:2px}
     .booking-form .button{margin-top:1rem;cursor:pointer;font:inherit}
+    .booking-summary{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+    .booking-summary h4{margin:0 0 .35rem}
+    .booking-summary p{margin:0;font-weight:650}
     .booking-status{margin-top:.75rem;font-weight:650}
     @media(max-width:600px){.booking-fields{grid-template-columns:1fr}}
     @media(max-width:760px){.story-grid,.booking-options{grid-template-columns:1fr}}
@@ -436,6 +439,10 @@
             <textarea id="bookingNote" name="note" rows="3" maxlength="300"></textarea>
           </div>
         </div>
+        <div class="booking-summary" aria-labelledby="bookingSummaryTitle">
+          <h4 id="bookingSummaryTitle" data-en="Price summary" data-km="សេចក្ដីសង្ខេបតម្លៃ">Price summary</h4>
+          <p id="bookingPriceSummary" role="status" aria-live="polite" aria-atomic="true">Japanese Style Massage · $7.50/hour · 1 hour · Total: $7.50 USD</p>
+        </div>
         <button class="button primary" type="submit" data-en="Continue to WhatsApp" data-km="បន្តទៅ WhatsApp">Continue to WhatsApp</button>
         <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
       </form>
@@ -542,6 +549,7 @@
         largerButton.setAttribute("aria-label",khmer?"បង្កើនទំហំអក្សរ":"Increase text size");
         contrastButton.setAttribute("aria-label",khmer?"ប្ដូរពណ៌កម្រិតច្បាស់":"Toggle high contrast");
         document.getElementById("languageStatus").textContent=khmer?"ភាសាគេហទំព័របានប្ដូរទៅជាភាសាខ្មែរ":"Website language changed to English";
+        updateBookingSummary();
       }
       button.addEventListener("click",()=>setLanguage(button.dataset.language==="km"?"en":"km"));
       const bookingForm=document.getElementById("bookingRequestForm");
@@ -554,12 +562,28 @@
       bookingDate.min=localToday();
       const bookingTime=document.getElementById("bookingTime");
       const bookingDuration=document.getElementById("bookingDuration");
+      const bookingService=document.getElementById("bookingService");
+      const bookingPriceSummary=document.getElementById("bookingPriceSummary");
+      function updateBookingSummary(){
+        const khmer=document.documentElement.lang==="km";
+        const service=bookingService.value;
+        const hourlyRate=service==="Foot Massage"?10:7.5;
+        const duration=bookingDuration.value==="2 hours"?2:1;
+        const serviceLabel=khmer?(service==="Foot Massage"?"ម៉ាស្សាជើង":"ម៉ាស្សាបែបជប៉ុន"):service;
+        const durationLabel=khmer?(duration===2?"២ ម៉ោង":"១ ម៉ោង"):(duration+" "+(duration===1?"hour":"hours"));
+        const total=(hourlyRate*duration).toFixed(2);
+        bookingPriceSummary.textContent=khmer
+          ? serviceLabel+" · "+hourlyRate.toFixed(2)+" ដុល្លារ/ម៉ោង · "+durationLabel+" · សរុប៖ "+total+" ដុល្លារ"
+          : serviceLabel+" · $"+hourlyRate.toFixed(2)+"/hour · "+durationLabel+" · Total: $"+total+" USD";
+      }
       const updateLatestStartTime=()=>{
         bookingTime.max=bookingDuration.value==="2 hours"?"21:00":"22:00";
         if(bookingTime.value && bookingTime.value>bookingTime.max) bookingTime.value="";
       };
-      bookingDuration.addEventListener("change",updateLatestStartTime);
+      bookingDuration.addEventListener("change",()=>{updateLatestStartTime();updateBookingSummary();});
+      bookingService.addEventListener("change",updateBookingSummary);
       updateLatestStartTime();
+      updateBookingSummary();
       bookingForm.addEventListener("submit",event=>{
         event.preventDefault();
         if(!bookingForm.reportValidity()) return;
@@ -568,11 +592,13 @@
         const date=formData.get("date");
         const time=formData.get("time");
         const duration=formData.get("duration");
+        const hourlyRate=service==="Foot Massage"?10:7.5;
+        const total=(hourlyRate*(duration==="2 hours"?2:1)).toFixed(2);
         const note=String(formData.get("note")||"").trim();
         const khmer=document.documentElement.lang==="km";
         const message=khmer
-          ? "សួស្តី Seeing Hands 9 ខ្ញុំចង់ស្នើសុំកក់សេវា៖\nសេវាកម្ម៖ "+service+"\nកាលបរិច្ឆេទ៖ "+date+"\nម៉ោងចាប់ផ្ដើម៖ "+time+"\nរយៈពេល៖ "+duration+(note?"\nព័ត៌មានបន្ថែម៖ "+note:"")+"\nសូមជួយបញ្ជាក់ថាមានពេលទំនេរឬអត់។"
-          : "Hello Seeing Hands 9, I would like to request a booking:\nService: "+service+"\nDate: "+date+"\nPreferred start time: "+time+"\nDuration: "+duration+(note?"\nAdditional note: "+note:"")+"\nPlease confirm availability.";
+          ? "សួស្តី Seeing Hands 9 ខ្ញុំចង់ស្នើសុំកក់សេវា៖\nសេវាកម្ម៖ "+service+"\nកាលបរិច្ឆេទ៖ "+date+"\nម៉ោងចាប់ផ្ដើម៖ "+time+"\nរយៈពេល៖ "+duration+"\nតម្លៃសរុប៖ "+total+" ដុល្លារ"+(note?"\nព័ត៌មានបន្ថែម៖ "+note:"")+"\nសូមជួយបញ្ជាក់ថាមានពេលទំនេរឬអត់។"
+          : "Hello Seeing Hands 9, I would like to request a booking:\nService: "+service+"\nDate: "+date+"\nPreferred start time: "+time+"\nDuration: "+duration+"\nTotal price: USD $"+total+(note?"\nAdditional note: "+note:"")+"\nPlease confirm availability.";
         document.getElementById("bookingStatus").textContent=khmer?"កំពុងបើក WhatsApp ដើម្បីផ្ញើសារស្នើសុំកក់។":"Opening WhatsApp with your booking request.";
         window.location.href="https://wa.me/85560991299?text="+encodeURIComponent(message);
       });
