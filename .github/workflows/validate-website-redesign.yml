@@ -312,8 +312,12 @@ jobs:
           import re
           root = Path("website-redesign")
           sw = (root / "sw.js").read_text(encoding="utf-8")
-          if 'const CACHE_NAME = "seeinghands9-pwa-v3";' not in sw:
+          if 'const CACHE_NAME = "seeinghands9-pwa-v4";' not in sw:
               raise SystemExit("Unexpected service-worker cache version")
+          if 'cache.put(request, copy)' not in sw:
+              raise SystemExit("Navigation responses must be cached under their own request URL.")
+          if 'cache.put("/seeinghands9massage/index.html", copy)' in sw:
+              raise SystemExit("A service-page navigation must not overwrite the cached homepage.")
           block = sw.split("const APP_SHELL = [", 1)[1].split("];", 1)[0]
           urls = re.findall(r'"(/seeinghands9massage/[^"]+)"', block)
           missing = []
