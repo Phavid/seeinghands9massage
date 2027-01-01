@@ -73,6 +73,10 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Canonical URL points to the current GitHub Pages site.
 - [x] Open Graph title and description.
 - [x] Schema.org MassageTherapist structured data.
+- [x] Added separate structured service offers for Japanese Style Massage (USD 7.50) and Foot Massage (USD 10.00).
+- [x] Added service area, Khmer/English languages, USD currency and known official social profile links to structured data.
+- [x] Added sitemap.xml and robots.txt with a sitemap reference.
+- [x] Extended GitHub Actions validation to parse JSON-LD, verify both service prices, parse the XML sitemap and check robots.txt.
 - [x] Internal navigation targets exist and IDs are unique in the current static check.
 - [x] Post-WebP static source check: eight gallery images point to existing repository files and all eight are included in the service-worker precache.
 - [x] Post-WebP static source check: no duplicate IDs, no missing internal anchor targets, no images missing alt text, and manifest JSON parses successfully.
