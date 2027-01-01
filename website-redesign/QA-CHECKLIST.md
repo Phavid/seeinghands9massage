@@ -49,12 +49,17 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 ## Media
 
 - [x] Reviewed the generated repository photo contact sheet and selected eight original photos for the current gallery.
-- [ ] Download and inspect the full-resolution originals; create restrained derivative copies only after side-by-side review.
-- [ ] Move approved gallery assets to the development branch and update the gallery only after visual quality checks.
+- [x] Download all eight full-resolution originals from `main` without modifying them.
+- [x] Generate separate full-resolution JPEG derivative previews using restrained global adjustments only.
+- [x] Review the before/after contact sheet for all eight images; the changes are subtle and preserve scene content.
+- [ ] Inspect each derivative at full display size before approving it for the live gallery.
+- [ ] Move approved gallery assets to the development branch and update the gallery only after full-size visual checks.
+- [ ] Prefer optimized same-origin WebP/AVIF derivatives for faster loading and service-worker caching, while retaining originals and high-quality JPEG previews.
 - [ ] Verify image loading and caching behavior in a browser and on a mobile device.
 - [x] Existing official logo is reused without editing the original asset.
 - [x] Compare the three historical ZIP archives internally.
-- [ ] Inspect each selected repository JPG at full resolution before finalizing gallery order and alt text. (A contact sheet was reviewed; full-resolution visual review is still pending.)
+- [x] Review the original-photo contact sheet and verify the selected eight gallery subjects and existing alt-text descriptions.
+- [ ] Inspect every original and derivative at full display size before final image approval.
 - [ ] Confirm the logo and all gallery images render on the preview page. (Static source references were checked; browser rendering is not yet verified.)
 
 ## Technical and SEO
