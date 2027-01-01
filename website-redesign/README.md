@@ -31,6 +31,7 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 23. GitHub Actions includes a static check for relative internal links across the homepage and both service pages, plus the four published one-hour / two-hour booking totals.
 24. GitHub Actions checks that the gallery caption language is initialized before it is read, preventing a runtime error when opening an enlarged photo.
 25. Both dedicated service pages include skip navigation, Khmer/English page-heading translation, and a screen-reader live announcement for language changes; automated checks cover these features.
+26. GitHub Actions runs JavaScript syntax checks for the homepage, both service pages, and the service worker (excluding JSON-LD data blocks).
 
 The live site is not changed by work on this branch.
 ## Installable website (PWA)
