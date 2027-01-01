@@ -148,6 +148,11 @@ jobs:
               'for="bookingTime"',
               'for="bookingDuration"',
               'id="bookingStatus" role="status" aria-live="polite"',
+              'id="bookingPriceSummary" role="status" aria-live="polite" aria-atomic="true"',
+              'function updateBookingSummary()',
+              'bookingService.addEventListener("change",updateBookingSummary)',
+              'Total price: USD $"+total',
+              'តម្លៃសរុប៖ "+total+" ដុល្លារ',
               'window.location.href="https://wa.me/85560991299?text="+encodeURIComponent(message)',
               'Your details are not saved on this website.',
           )
