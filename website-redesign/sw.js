@@ -1,7 +1,9 @@
-const CACHE_NAME = "seeinghands9-pwa-v2";
+const CACHE_NAME = "seeinghands9-pwa-v3";
 const APP_SHELL = [
   "/seeinghands9massage/",
   "/seeinghands9massage/index.html",
+  "/seeinghands9massage/japanese-style-massage.html",
+  "/seeinghands9massage/foot-massage.html",
   "/seeinghands9massage/logo.png",
   "/seeinghands9massage/app-icon.svg",
   "/seeinghands9massage/manifest.webmanifest",
