@@ -41,6 +41,19 @@ Branch: `website/redesign-2027`
 - Owner review and approval of all business details, wording, prices, address and external links.
 - Customer reviews remain linked to their source platforms; no review content has been copied or fabricated.
 
+## Automated source validation — 1 January 2027
+
+- Added `.github/workflows/validate-website-redesign.yml` for the development branch.
+- GitHub Actions run `53067022850` completed successfully.
+- Passing checks: manifest JSON parsing; HTML IDs and internal anchor targets; image alt text; local file references; eight WebP gallery references; eight matching PWA precache assets; inline page JavaScript syntax; service-worker JavaScript syntax.
+- These are automated source checks only. They do not prove actual rendering, visual quality across all screen sizes, TalkBack behavior, browser installation, or offline operation on a physical device.
+
+## Deployment workflow review
+
+- The existing `publish-approved-website.yml` workflow checks out `website/bilingual-improved` and uploads `website-bilingual-improved/`; it does not publish the current `website/redesign-2027` branch or `website-redesign/` folder.
+- The existing `install-revised-website.yml` workflow is manual and writes to `website/bilingual-improved`, not this redesign branch.
+- No deployment or publishing workflow was run during this review. A separate, explicit owner-approved deployment plan is required before publishing this redesign.
+
 ## Preservation and release status
 - All changes are confined to `website/redesign-2027`.
 - Do not merge to `main`, deploy or publish without the owner's explicit approval.
