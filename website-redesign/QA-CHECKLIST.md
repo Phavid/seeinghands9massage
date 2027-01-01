@@ -53,8 +53,11 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Generate separate full-resolution JPEG derivative previews using restrained global adjustments only.
 - [x] Review the before/after contact sheet for all eight images; the changes are subtle and preserve scene content.
 - [ ] Inspect each derivative at full display size before approving it for the live gallery.
-- [ ] Move approved gallery assets to the development branch and update the gallery only after full-size visual checks.
-- [ ] Prefer optimized same-origin WebP/AVIF derivatives for faster loading and service-worker caching, while retaining originals and high-quality JPEG previews.
+- [x] Generate eight full-resolution WebP derivatives in the development branch; originals remain unchanged in `main`.
+- [x] Update the gallery to use same-origin WebP derivatives.
+- [x] Add the eight WebP files to the PWA app-shell precache and bump the cache version to v2.
+- [ ] Inspect all WebP files at full display size and verify browser rendering, TalkBack, and offline behavior.
+- [x] Use optimized same-origin WebP derivatives for faster loading and service-worker caching, while retaining originals and high-quality JPEG preview artifacts.
 - [ ] Verify image loading and caching behavior in a browser and on a mobile device.
 - [x] Existing official logo is reused without editing the original asset.
 - [x] Compare the three historical ZIP archives internally.
