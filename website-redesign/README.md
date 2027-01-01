@@ -14,6 +14,17 @@ See [the initial audit](../REDESIGN-AUDIT.md) for repository findings, preservat
 6. Photo gallery using existing repository assets.
 7. Evidence-informed Japanese massage information (Shiatsu and Anma), benefits, safety notes and research links.
 8. Search metadata and LocalBusiness structured data.
-9. Responsive layout, keyboard support, and TalkBack testing.
+9. Installable Progressive Web App (PWA), home-screen / desktop installation guidance, and offline homepage support.
+10. Responsive layout, keyboard support, and TalkBack testing.
 
 The live site is not changed by work on this branch.
+## Installable website (PWA)
+
+The redesign includes a web app manifest, a scalable app icon, an install button with browser-specific instructions, and a service worker.
+
+- Android Chrome and supported desktop browsers can offer an install prompt.
+- iPhone and iPad users can use Safari's Share menu and choose Add to Home Screen.
+- The service worker caches the homepage shell and logo for a basic offline opening experience after the first successful visit.
+- WhatsApp, Telegram, maps and other external links still need an internet connection.
+- Installation and offline behavior require HTTPS (GitHub Pages provides HTTPS).
+- Browser support and the final install experience must be tested on real devices before release.
