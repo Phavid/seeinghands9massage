@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3b2924">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.png">
   <meta name="description" content="Discover Japanese Style Massage inspired by Shiatsu and Anma, plus Foot Massage at Seeing Hands 9 Massage By Blind in Kampot, Cambodia.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Seeing Hands 9 Massage By Blind | Kampot, Cambodia">
@@ -22,7 +28,7 @@
     .skip:focus{top:1rem}
     .topbar{background:var(--brown);color:#fff;padding:.65rem max(1rem,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.9rem}
     .topbar a{color:#ffe1a8}
-    .language{border:1px solid #e5c58c;background:transparent;color:#fff;border-radius:999px;padding:.5rem .85rem;font:inherit;font-weight:700;cursor:pointer}
+    .language{border:1px solid #e5c58c;background:transparent;color:#fff;border-radius:999px;padding:.5rem .85rem;font:inherit;font-weight:700;cursor:pointer}\n    .install-help{max-width:1120px;margin:.6rem auto;padding:0 1rem;color:var(--brown)}\n    .install-help summary{cursor:pointer;font-weight:700}\n    .install-help p{margin:.35rem 0}
     header{background:linear-gradient(135deg,#33231f,#604237);color:#fff;padding:3rem 1.25rem 3.5rem;text-align:center;border-bottom:5px solid var(--gold)}
     .brand{width:112px;height:112px;object-fit:contain;background:#fff;border:3px solid var(--gold);border-radius:50%;padding:.25rem;margin:0 auto 1.2rem;display:block}
     h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.13;max-width:900px;margin:0 auto;color:#ffe0a1}
@@ -96,7 +102,7 @@
   <a class="skip" href="#main" data-en="Skip to main content" data-km="រំលងទៅមាតិកាសំខាន់">Skip to main content</a>
   <div class="topbar">
     <span data-en="Kampot, Cambodia · Open daily 6:00 AM–11:00 PM" data-km="កំពត ប្រទេសកម្ពុជា · បើករាល់ថ្ងៃ ម៉ោង ៦ ព្រឹក ដល់ ១១ យប់">Kampot, Cambodia · Open daily 6:00 AM–11:00 PM</span>
-    <button class="language" id="languageToggle" type="button" aria-label="Switch website language to Khmer" aria-pressed="false">ខ្មែរ</button>
+    <button class="language" id="languageToggle" type="button" aria-label="Switch website language to Khmer" aria-pressed="false">ខ្មែរ</button>\n    <button class="language" id="installAppButton" type="button" data-en="Install website" data-km="ដំឡើងគេហទំព័រ">Install website</button>
     <span id="languageStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
   <header>
@@ -256,6 +262,37 @@
         document.getElementById("languageStatus").textContent=khmer?"ភាសាគេហទំព័របានប្ដូរទៅជាភាសាខ្មែរ":"Website language changed to English";
       }
       button.addEventListener("click",()=>setLanguage(button.dataset.language==="km"?"en":"km"));
+      const installButton=document.getElementById("installAppButton");
+      const installHelp=document.getElementById("installHelp");
+      const languageStatus=document.getElementById("languageStatus");
+      let installPrompt=null;
+      window.addEventListener("beforeinstallprompt",event=>{
+        event.preventDefault();
+        installPrompt=event;
+        installButton.hidden=false;
+      });
+      installButton.addEventListener("click",async()=>{
+        if(installPrompt){
+          installPrompt.prompt();
+          const choice=await installPrompt.userChoice;
+          languageStatus.textContent=choice.outcome==="accepted"?"Installation accepted. Follow your device prompts to finish.":"Installation was not completed.";
+          installPrompt=null;
+        }else{
+          installHelp.open=true;
+          languageStatus.textContent=document.documentElement.lang==="km"?"បានបើកការណែនាំអំពីការដំឡើង។":"Installation instructions opened.";
+        }
+      });
+      window.addEventListener("appinstalled",()=>{
+        languageStatus.textContent=document.documentElement.lang==="km"?"គេហទំព័រត្រូវបានដំឡើងរួចហើយ។":"Seeing Hands 9 has been installed.";
+        installButton.hidden=true;
+      });
+      if("serviceWorker" in navigator && window.isSecureContext){
+        window.addEventListener("load",()=>{
+          navigator.serviceWorker.register("sw.js").catch(error=>{
+            console.warn("Offline support could not be enabled:",error);
+          });
+        });
+      }
       document.getElementById("year").textContent=String(new Date().getFullYear());
       setLanguage("en");
     })();
