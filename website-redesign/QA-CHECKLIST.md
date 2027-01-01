@@ -64,6 +64,8 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Review the original-photo contact sheet and verify the selected eight gallery subjects and existing alt-text descriptions.
 - [ ] Inspect every original and derivative at full display size before final image approval.
 - [ ] Confirm the logo and all gallery images render on the preview page. (Static source references were checked; browser rendering is not yet verified.)
+- [x] Corrected the gallery introduction so it accurately describes the eight subtly enhanced WebP copies and confirms that originals remain unchanged.
+- [x] Labelled the gallery group using its translated heading so assistive technology can identify the image collection.
 
 ## Technical and SEO
 
@@ -74,7 +76,7 @@ This checklist applies to `website-redesign/index.html` on branch `website/redes
 - [x] Internal navigation targets exist and IDs are unique in the current static check.
 - [x] Post-WebP static source check: eight gallery images point to existing repository files and all eight are included in the service-worker precache.
 - [x] Post-WebP static source check: no duplicate IDs, no missing internal anchor targets, no images missing alt text, and manifest JSON parses successfully.
-- [x] Added a GitHub Actions source-validation workflow for future pushes to the development branch; its first execution has not yet been observed.
+- [x] Added a GitHub Actions source-validation workflow and confirmed successful runs `53066991191` and `53067022850`.
 - [ ] Validate HTML with an HTML validator.
 - [ ] Validate structured data with Google's Rich Results Test / Schema Markup Validator.
 - [ ] Check external links and mobile rendering.
